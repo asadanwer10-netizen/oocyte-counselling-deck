@@ -1,0 +1,3279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counselling Before Oocyte Freezing | Interactive CME Presentation Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            crimson: {
+              DEFAULT: '#991B1B',
+              bright: '#B91C1C',
+              deep: '#7F1D1D',
+              soft: '#FEF2F2',
+              blush: '#FEE2E2',
+              border: '#FECACA',
+            },
+            charcoal: '#1E242B',
+            slateClinical: '#5A6577',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #FCFAFA;
+      color: #1E242B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Slide Viewport Container */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top right, #FEF2F2 0%, #FFFFFF 48%, #FCFAFA 100%);
+      transition: padding-right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.notes-open .deck-viewport {
+      padding-right: 0;
+    }
+    @media (min-width: 1024px) {
+      body.notes-open .deck-viewport {
+        padding-right: 340px;
+      }
+      body.notes-open .slide {
+        right: 340px;
+      }
+      body.notes-open .nav-controls {
+        left: calc(50% - 170px);
+      }
+    }
+
+    /* Individual Slide Frame */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem 1.75rem 3.85rem 1.75rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(28px) scale(0.99);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  right 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.42s;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 1024px) {
+      .slide {
+        padding: 1.65rem 3rem 4.1rem 3rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .slide {
+        padding: 1rem 1rem 4rem 1rem;
+      }
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.prev-exit {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-28px) scale(0.99);
+      z-index: 5;
+    }
+
+    /* Staggered Entrance Animations */
+    .slide .anim-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide.active .delay-1 { transition-delay: 0.06s; }
+    .slide.active .delay-2 { transition-delay: 0.12s; }
+    .slide.active .delay-3 { transition-delay: 0.18s; }
+    .slide.active .delay-4 { transition-delay: 0.24s; }
+    .slide.active .delay-5 { transition-delay: 0.30s; }
+    .slide.active .delay-6 { transition-delay: 0.36s; }
+
+    /* Fragment Stepping (Click-to-Reveal Bullets) */
+    body.fragment-mode [data-fragment] {
+      opacity: 0.14;
+      transform: translateY(10px) scale(0.985);
+      filter: blur(0.4px);
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.35s ease;
+    }
+    body.fragment-mode [data-fragment].fragment-visible,
+    body:not(.fragment-mode) [data-fragment] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: none;
+      pointer-events: auto;
+    }
+
+    /* Animated Horizontal Progress Bars */
+    .bar-fill {
+      width: 0%;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+    .slide.active .bar-fill {
+      width: var(--target-width, 0%);
+    }
+
+    /* Clinical Card Styling */
+    .clinical-card {
+      background: #FFFFFF;
+      border: 1px solid #EAECEF;
+      box-shadow: 0 4px 16px -4px rgba(30, 36, 43, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .clinical-card:hover {
+      border-color: #FECACA;
+      box-shadow: 0 10px 24px -6px rgba(153, 27, 27, 0.09);
+    }
+
+    /* 3D Flip Card Myth Busters (Slide 22) */
+    .flip-scene {
+      perspective: 1100px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 175px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+    }
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].crimson-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #FEE2E2;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].crimson-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #991B1B;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(127, 29, 29, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    input[type="range"].crimson-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: #B91C1C;
+    }
+    input[type="range"].crimson-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #991B1B;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(127, 29, 29, 0.45);
+      cursor: pointer;
+    }
+
+    /* Animated SVG Fertility Curve (Slide 8) */
+    .curve-path {
+      stroke-dasharray: 650;
+      stroke-dashoffset: 650;
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+    .slide.active .curve-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Laser Pointer & Spotlight Mode */
+    body.laser-active,
+    body.laser-active * {
+      cursor: none !important;
+    }
+    #laserDot {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 0%, #EF4444 45%, #991B1B 100%);
+      box-shadow: 0 0 12px 4px rgba(220, 38, 38, 0.75), 0 0 24px 8px rgba(153, 27, 27, 0.4);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+    body.laser-active #laserDot {
+      display: block;
+    }
+    .laser-trail {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.55);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Spotlight Mode */
+    #spotlightOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle 165px at var(--spot-x, 50%) var(--spot-y, 50%), transparent 0%, rgba(17, 24, 39, 0.58) 100%);
+    }
+    body.spotlight-active #spotlightOverlay {
+      opacity: 1;
+    }
+
+    /* Presenter Notes Drawer */
+    #notesDrawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 340px;
+      max-width: 92vw;
+      background: #FFFFFF;
+      border-left: 1px solid #FECACA;
+      box-shadow: -8px 0 28px rgba(30, 36, 43, 0.12);
+      z-index: 48;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    body.notes-open #notesDrawer {
+      transform: translateX(0);
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      backdrop-filter: blur(8px);
+      background: rgba(30, 36, 43, 0.72);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .overview-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Custom Scrollbar */
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: #D8DEE6;
+      border-radius: 999px;
+    }
+
+    /* Print Support */
+    @media print {
+      body, html { overflow: visible !important; height: auto !important; }
+      .deck-viewport { overflow: visible !important; height: auto !important; padding-right: 0 !important; }
+      .slide {
+        position: relative !important;
+        right: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always;
+        min-height: 100vh;
+      }
+      [data-fragment] {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      .nav-controls, .top-progress-bar, #notesDrawer, #laserDot, #spotlightOverlay, #toastBanner {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="fragment-mode">
+  <!-- Top Progress Bar -->
+  <div class="top-progress-bar fixed top-0 left-0 right-0 h-1.5 bg-crimson-soft z-50">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-crimson-deep via-crimson to-crimson-bright transition-all duration-300 ease-out" style="width: 3.45%;"></div>
+  </div>
+
+  <!-- Laser Pointer & Spotlight Overlay -->
+  <div id="laserDot"></div>
+  <div id="spotlightOverlay"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-charcoal text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Notification
+  </div>
+
+  <!-- Main Presentation Stage -->
+  <main id="deckViewport" class="deck-viewport" aria-live="polite">
+
+    <!-- ==================== SLIDE 1: TITLE & LEARNING OBJECTIVES ==================== -->
+    <section class="slide active" data-title="Title & Learning Objectives">
+      <div class="flex items-center justify-between border-b border-crimson-blush pb-3">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-crimson bg-crimson-soft px-3 py-1 rounded-full border border-crimson-border">
+          <span class="w-2 h-2 rounded-full bg-crimson"></span> Continuing Medical Education (CME)
+        </span>
+        <span class="text-xs font-medium text-slateClinical">Reproductive Endocrinology &amp; Fertility Counselling</span>
+      </div>
+
+      <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center py-3">
+        <div class="lg:col-span-5 space-y-4 anim-item delay-1">
+          <div class="w-16 h-1.5 bg-crimson rounded-full"></div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-charcoal leading-[1.12]">
+            COUNSELLING BEFORE <span class="text-crimson">OOCYTE FREEZING</span>
+          </h1>
+          <p class="text-lg sm:text-xl font-medium text-crimson-deep bg-crimson-soft border-l-4 border-crimson px-4 py-2.5 rounded-r-xl">
+            Setting Realistic Expectations
+          </p>
+          <p class="text-sm text-slateClinical leading-relaxed pt-1">
+            An evidence-based clinical framework guiding clinicians through patient selection, age-stratified success probabilities, biological attrition, ethical disclosure, and shared decision-making.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2 text-[11px] text-slateClinical">
+            <span class="px-2.5 py-1 rounded-md bg-white border border-gray-200"><kbd class="font-bold text-charcoal">Space / →</kbd> Step / Next</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-gray-200"><kbd class="font-bold text-charcoal">L</kbd> Laser</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-gray-200"><kbd class="font-bold text-charcoal">S</kbd> Spotlight</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-gray-200"><kbd class="font-bold text-charcoal">N</kbd> Notes</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-crimson-border/70 p-5 sm:p-6 shadow-sm">
+          <h2 class="text-xs font-bold uppercase tracking-widest text-crimson mb-4 flex items-center gap-2 anim-item delay-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Learning Objectives
+          </h2>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3.5 p-2.5 rounded-xl bg-crimson-soft/50 border border-crimson-blush/60 anim-item delay-2">
+              <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-crimson text-white font-bold text-xs flex items-center justify-center">01</span>
+              <p class="text-sm font-medium text-charcoal leading-snug pt-1">Understand the rationale and evolving utilisation of planned oocyte cryopreservation (OC)</p>
+            </div>
+            <div class="flex items-start gap-3.5 p-2.5 rounded-xl bg-white border border-gray-100 anim-item delay-3">
+              <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-crimson-deep text-white font-bold text-xs flex items-center justify-center">02</span>
+              <p class="text-sm font-medium text-charcoal leading-snug pt-1">Apply age- and ovarian-reserve-based counselling frameworks for realistic success probabilities</p>
+            </div>
+            <div class="flex items-start gap-3.5 p-2.5 rounded-xl bg-crimson-soft/50 border border-crimson-blush/60 anim-item delay-4">
+              <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-crimson text-white font-bold text-xs flex items-center justify-center">03</span>
+              <p class="text-sm font-medium text-charcoal leading-snug pt-1">Communicate attrition from mature oocyte to live birth and the distinction between quantity and quality</p>
+            </div>
+            <div class="flex items-start gap-3.5 p-2.5 rounded-xl bg-white border border-gray-100 anim-item delay-5">
+              <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-crimson-deep text-white font-bold text-xs flex items-center justify-center">04</span>
+              <p class="text-sm font-medium text-charcoal leading-snug pt-1">Address risks, limitations, financial and psychological considerations transparently</p>
+            </div>
+            <div class="flex items-start gap-3.5 p-2.5 rounded-xl bg-crimson-soft/50 border border-crimson-blush/60 anim-item delay-6">
+              <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-crimson text-white font-bold text-xs flex items-center justify-center">05</span>
+              <p class="text-sm font-medium text-charcoal leading-snug pt-1">Implement practical shared-decision-making tools and a pre-freezing counselling checklist</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex flex-wrap justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Ethics Committee ASRM. <em>Fertil Steril</em>. 2024.</span>
+        <span class="font-semibold text-crimson">Slide 1</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 2: CHANGING REPRODUCTIVE TRENDS ==================== -->
+    <section class="slide" data-title="Changing Reproductive Trends">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Epidemiology &amp; Context</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Changing Reproductive Trends</h2>
+      </header>
+
+      <div class="my-auto space-y-6 py-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson anim-item delay-2">
+            <div class="text-4xl sm:text-5xl font-extrabold text-crimson tracking-tight">
+              +<span class="count-up" data-target="6">6</span> yrs
+            </div>
+            <div class="text-base font-bold text-charcoal mt-2">Rise in average age at first birth (US)</div>
+            <div class="mt-3 inline-block px-3 py-1 rounded-full bg-crimson-soft text-crimson-deep text-xs font-semibold">
+              21.4 to 27.3 years
+            </div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson-deep anim-item delay-3">
+            <div class="text-4xl sm:text-5xl font-extrabold text-crimson-deep tracking-tight">
+              <span class="count-up" data-target="9">9</span>x
+            </div>
+            <div class="text-base font-bold text-charcoal mt-2">Increase in first births at or after age 35</div>
+            <div class="mt-3 inline-block px-3 py-1 rounded-full bg-crimson-soft text-crimson-deep text-xs font-semibold">
+              1972 to 2012
+            </div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson-bright anim-item delay-4">
+            <div class="text-4xl sm:text-5xl font-extrabold text-crimson-bright tracking-tight">
+              <span class="count-up" data-target="88">88</span>%
+            </div>
+            <div class="text-base font-bold text-charcoal mt-2">Cite lack of partner as reason to delay</div>
+            <div class="mt-3 inline-block px-3 py-1 rounded-full bg-crimson-soft text-crimson-deep text-xs font-semibold">
+              2013 US study
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-crimson-soft border border-crimson-border p-5 sm:p-6 flex items-start gap-4 anim-item delay-5">
+          <div class="w-10 h-10 rounded-xl bg-crimson text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-crimson-deep">Key Insight for Counselling</h3>
+            <p class="text-sm sm:text-base text-charcoal mt-1 leading-relaxed">
+              Delay is often driven by life circumstances (partnership, career, finances) rather than conscious choice. Knowledge gaps about age-related fertility decline persist even among medical students.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Polyakov A et al. <em>Aust J Gen Pract</em>. 2023.</span>
+        <span class="font-semibold text-crimson">Slide 2</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 3: RISE IN PLANNED OOCYTE CRYOPRESERVATION ==================== -->
+    <section class="slide" data-title="Rise in Planned Oocyte Cryopreservation">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Utilisation Trends</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Rise in Planned Oocyte Cryopreservation</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center py-3">
+        <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-crimson-deep via-crimson to-crimson-bright text-white p-7 sm:p-8 shadow-lg anim-item delay-2">
+          <span class="text-xs font-semibold uppercase tracking-widest text-crimson-blush">Rapid Clinical Expansion</span>
+          <div class="text-5xl sm:text-6xl font-extrabold tracking-tight my-3">
+            +<span class="count-up" data-target="880">880</span>%
+          </div>
+          <p class="text-lg font-semibold text-white/95">Rise in US OC cycles, 2010–2016</p>
+          <div class="mt-5 pt-4 border-t border-white/20 text-xs text-crimson-blush">
+            Driven by vitrification breakthroughs (lifted experimental label in 2012) and shifting socio-economic dynamics.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-slateClinical mb-3 anim-item delay-2">Contributing Factors</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="clinical-card rounded-2xl p-5 anim-item delay-3">
+              <div class="w-9 h-9 rounded-lg bg-crimson-soft text-crimson flex items-center justify-center mb-3 font-bold">01</div>
+              <h4 class="font-bold text-charcoal text-base">Post-pandemic family/work shifts</h4>
+              <p class="text-xs text-slateClinical mt-1.5 leading-relaxed">Flexible remote careers and reassessed life timelines encouraging proactive fertility preservation.</p>
+            </div>
+            <div class="clinical-card rounded-2xl p-5 anim-item delay-4">
+              <div class="w-9 h-9 rounded-lg bg-crimson-soft text-crimson flex items-center justify-center mb-3 font-bold">02</div>
+              <h4 class="font-bold text-charcoal text-base">Employer-based coverage</h4>
+              <p class="text-xs text-slateClinical mt-1.5 leading-relaxed">Corporate fertility benefits reducing upfront financial barriers for reproductive-age professionals.</p>
+            </div>
+            <div class="clinical-card rounded-2xl p-5 anim-item delay-5">
+              <div class="w-9 h-9 rounded-lg bg-crimson-soft text-crimson flex items-center justify-center mb-3 font-bold">03</div>
+              <h4 class="font-bold text-charcoal text-base">Growing outcomes data</h4>
+              <p class="text-xs text-slateClinical mt-1.5 leading-relaxed">Expanding longitudinal thaw cohorts validating oocyte survival and live-birth expectations.</p>
+            </div>
+            <div class="clinical-card rounded-2xl p-5 anim-item delay-6">
+              <div class="w-9 h-9 rounded-lg bg-crimson-soft text-crimson flex items-center justify-center mb-3 font-bold">04</div>
+              <h4 class="font-bold text-charcoal text-base">Reduced social stigma</h4>
+              <p class="text-xs text-slateClinical mt-1.5 leading-relaxed">Increased public awareness and normalisation of elective fertility preservation conversations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Han E, Seifer DB. <em>J Clin Med</em>. 2023.</span>
+        <span class="font-semibold text-crimson">Slide 3</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 4: CENTRAL MESSAGE: NOT QUITE AN INSURANCE POLICY ==================== -->
+    <section class="slide" data-title="Central Message: Not Quite an Insurance Policy">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Framing Expectations</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Central Message: Not Quite an Insurance Policy</h2>
+      </header>
+
+      <div class="my-auto space-y-5 py-3">
+        <div class="rounded-2xl bg-crimson-soft border-l-4 border-crimson p-4 sm:p-5 text-sm sm:text-base text-charcoal font-medium anim-item delay-2">
+          While planned OC is <strong class="text-crimson-deep">not quite an insurance policy</strong> against future reproductive challenges, it provides the best option to date for expanding the reproductive window and maximising reproductive options.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-emerald-600" data-fragment="1">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">✓</span>
+              <h3 class="text-lg font-bold text-charcoal">What it IS</h3>
+            </div>
+            <ul class="space-y-3 text-sm text-charcoal">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold mt-0.5">•</span><span>Preservation of reproductive potential</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold mt-0.5">•</span><span>Expansion of the fertile window</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold mt-0.5">•</span><span>Support for reproductive autonomy</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold mt-0.5">•</span><span>Best current option for planned delay</span></li>
+            </ul>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson" data-fragment="2">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-8 h-8 rounded-full bg-crimson-soft text-crimson flex items-center justify-center font-bold">✕</span>
+              <h3 class="text-lg font-bold text-charcoal">What it is NOT</h3>
+            </div>
+            <ul class="space-y-3 text-sm text-charcoal">
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold mt-0.5">•</span><span>A guarantee of future live birth</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold mt-0.5">•</span><span>Protection against all age-related risks</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold mt-0.5">•</span><span>Equivalent to embryo cryopreservation</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold mt-0.5">•</span><span>A substitute for timely family planning</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024.</span>
+        <span class="font-semibold text-crimson">Slide 4</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 5: UNDERSTANDING THE OC PROCESS ==================== -->
+    <section class="slide" data-title="Understanding the OC Process">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Clinical Pathway</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Understanding the OC Process</h2>
+      </header>
+
+      <div class="my-auto py-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div class="clinical-card rounded-2xl p-5" data-fragment="1">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-crimson text-white text-xs font-bold">STEP 1</span>
+              <span class="text-xs font-semibold text-crimson">Days 1–16</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">1. Stimulation</h3>
+            <p class="text-sm text-slateClinical mt-2 leading-relaxed">Daily gonadotrophin injections 10–16 days; serial ultrasound monitoring</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5" data-fragment="2">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-crimson text-white text-xs font-bold">STEP 2</span>
+              <span class="text-xs font-semibold text-crimson">34–36h Pre-OPU</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">2. Trigger</h3>
+            <p class="text-sm text-slateClinical mt-2 leading-relaxed">hCG or GnRH agonist trigger for final oocyte maturation</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5" data-fragment="3">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-crimson text-white text-xs font-bold">STEP 3</span>
+              <span class="text-xs font-semibold text-crimson">Day-Care</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">3. Retrieval</h3>
+            <p class="text-sm text-slateClinical mt-2 leading-relaxed">Transvaginal oocyte collection under light sedation</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5" data-fragment="4">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-crimson-deep text-white text-xs font-bold">STEP 4</span>
+              <span class="text-xs font-semibold text-crimson-deep">Up to 97% Survival</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">4. Vitrification</h3>
+            <p class="text-sm text-slateClinical mt-2 leading-relaxed">Mature (MII) oocytes snap-frozen; survival up to 97%</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5" data-fragment="5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-crimson-deep text-white text-xs font-bold">STEP 5</span>
+              <span class="text-xs font-semibold text-crimson-deep">-196°C LN2</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">5. Storage</h3>
+            <p class="text-sm text-slateClinical mt-2 leading-relaxed">Long-term cryostorage until patient elects to thaw</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-crimson-border bg-crimson-soft/40" data-fragment="6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-crimson-bright text-white text-xs font-bold">STEP 6</span>
+              <span class="text-xs font-semibold text-crimson">Downstream ART</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">6. Future use</h3>
+            <p class="text-sm text-charcoal mt-2 leading-relaxed font-medium">Thaw → ICSI → embryo culture → transfer (+/- PGT)</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Polyakov A et al. <em>Aust J Gen Pract</em>. 2023; Han E, Seifer DB. <em>J Clin Med</em>. 2023.</span>
+        <span class="font-semibold text-crimson">Slide 5</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 6: ASRM POSITION AND ETHICAL FRAMEWORK ==================== -->
+    <section class="slide" data-title="ASRM Position and Ethical Framework">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Professional Guidance &amp; Ethics</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">ASRM Position and Ethical Framework</h2>
+      </header>
+
+      <div class="my-auto space-y-5 py-3">
+        <div class="rounded-2xl bg-gradient-to-r from-crimson-deep to-crimson text-white p-5 shadow-md anim-item delay-2">
+          <p class="text-sm sm:text-base leading-relaxed">
+            Planned oocyte cryopreservation is <strong>ethically permissible</strong> and serves legitimate interests in reproductive autonomy. Providers must ensure individuals are informed about efficacy, safety, costs, benefits and risks, including unknown long-term effects for offspring.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="clinical-card rounded-2xl p-5 flex items-start gap-4" data-fragment="1">
+            <div class="w-10 h-10 rounded-xl bg-crimson-soft text-crimson font-extrabold text-lg flex items-center justify-center flex-shrink-0">1</div>
+            <div>
+              <h3 class="font-bold text-charcoal text-base">Disclosure duty</h3>
+              <p class="text-sm text-slateClinical mt-1 leading-relaxed">Clinic-specific freeze-thaw and live-birth statistics (or lack thereof) must be shared</p>
+            </div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 flex items-start gap-4" data-fragment="2">
+            <div class="w-10 h-10 rounded-xl bg-crimson-soft text-crimson font-extrabold text-lg flex items-center justify-center flex-shrink-0">2</div>
+            <div>
+              <h3 class="font-bold text-charcoal text-base">Uncertainty</h3>
+              <p class="text-sm text-slateClinical mt-1 leading-relaxed">Medical benefits remain uncertain; harms not fully understood may emerge</p>
+            </div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 flex items-start gap-4" data-fragment="3">
+            <div class="w-10 h-10 rounded-xl bg-crimson-soft text-crimson font-extrabold text-lg flex items-center justify-center flex-shrink-0">3</div>
+            <div>
+              <h3 class="font-bold text-charcoal text-base">Data collection</h3>
+              <p class="text-sm text-slateClinical mt-1 leading-relaxed">Professionals encouraged to report planned OC cycles to SART and conduct research</p>
+            </div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 flex items-start gap-4" data-fragment="4">
+            <div class="w-10 h-10 rounded-xl bg-crimson-soft text-crimson font-extrabold text-lg flex items-center justify-center flex-shrink-0">4</div>
+            <div>
+              <h3 class="font-bold text-charcoal text-base">Informed consent</h3>
+              <p class="text-sm text-slateClinical mt-1 leading-relaxed">Distinct obligations given the evolving nature of the technology</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Ethics Committee ASRM. <em>Fertil Steril</em>. 2024;121:604–12.</span>
+        <span class="font-semibold text-crimson">Slide 6</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 7: PRE-FREEZING EVALUATION AND PATIENT SELECTION ==================== -->
+    <section class="slide" data-title="Pre-Freezing Evaluation and Patient Selection">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Clinical Workup</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Pre-Freezing Evaluation and Patient Selection</h2>
+      </header>
+
+      <div class="my-auto py-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="clinical-card rounded-2xl p-5 border-l-4 border-l-crimson" data-fragment="1">
+            <span class="text-xs font-extrabold text-crimson uppercase">01 • Demographics</span>
+            <h3 class="text-base font-bold text-charcoal mt-1">Age and reproductive goals</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Clarify desired family size, timeline, and partner status</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-l-4 border-l-crimson-deep" data-fragment="2">
+            <span class="text-xs font-extrabold text-crimson-deep uppercase">02 • Biomarkers</span>
+            <h3 class="text-base font-bold text-charcoal mt-1">Ovarian reserve testing</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">AMH and antral follicle count (AFC) to estimate yield</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-l-4 border-l-crimson" data-fragment="3">
+            <span class="text-xs font-extrabold text-crimson uppercase">03 • Risk Factors</span>
+            <h3 class="text-base font-bold text-charcoal mt-1">Medical history</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Endometriosis, <em>FMR1</em>, prior gonadotoxic exposure, family history of POI</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-l-4 border-l-crimson-deep" data-fragment="4">
+            <span class="text-xs font-extrabold text-crimson-deep uppercase">04 • Holistic Health</span>
+            <h3 class="text-base font-bold text-charcoal mt-1">Lifestyle and readiness</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Smoking, BMI, emotional preparedness, financial capacity</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-l-4 border-l-crimson" data-fragment="5">
+            <span class="text-xs font-extrabold text-crimson uppercase">05 • Expectations</span>
+            <h3 class="text-base font-bold text-charcoal mt-1">Realistic success discussion</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Age-specific probabilities, need for one or more cycles, attrition cascade</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-l-4 border-l-crimson-deep" data-fragment="6">
+            <span class="text-xs font-extrabold text-crimson-deep uppercase">06 • Future ART</span>
+            <h3 class="text-base font-bold text-charcoal mt-1">Downstream pathway</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Thaw, ICSI, PGT, ET costs and clinic-specific outcomes</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Polyakov A et al. <em>Aust J Gen Pract</em>. 2023.</span>
+        <span class="font-semibold text-crimson">Slide 7</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 8: AGE-RELATED DECLINE IN FERTILITY (ANIMATED DUAL-LINE SVG CURVE) ==================== -->
+    <section class="slide" data-title="Age-Related Decline in Fertility">
+      <header class="border-b border-crimson-blush pb-2.5 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Oocyte Biology &amp; Interactive Curve</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Age-Related Decline in Fertility</h2>
+        <p class="text-xs sm:text-sm text-slateClinical mt-0.5">Both quantity and quality of oocytes decline with age; the decline accelerates after approximately 35 years.</p>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-center py-2">
+        <!-- Left Interactive Dual-Line SVG Graph -->
+        <div class="lg:col-span-7 clinical-card rounded-2xl p-4 anim-item delay-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-charcoal">Oocyte Quantity vs. Quality Curve (Age 25–45)</span>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <span class="flex items-center gap-1.5 text-crimson"><span class="w-3 h-1 bg-crimson inline-block rounded"></span> Euploidy / Quality</span>
+              <span class="flex items-center gap-1.5 text-slateClinical"><span class="w-3 h-1 bg-slate-500 inline-block rounded border-b border-dashed"></span> Oocyte Quantity</span>
+            </div>
+          </div>
+
+          <svg id="fertilityCurveSvg" viewBox="0 0 600 250" class="w-full h-auto" role="img" aria-label="Dual line curve showing oocyte quantity and euploidy declining from age 25 to 45">
+            <!-- Grid lines -->
+            <line x1="55" y1="30" x2="570" y2="30" stroke="#F1F5F9" stroke-width="1" />
+            <line x1="55" y1="75" x2="570" y2="75" stroke="#F1F5F9" stroke-width="1" />
+            <line x1="55" y1="120" x2="570" y2="120" stroke="#F1F5F9" stroke-width="1" />
+            <line x1="55" y1="165" x2="570" y2="165" stroke="#F1F5F9" stroke-width="1" />
+            <line x1="55" y1="210" x2="570" y2="210" stroke="#CBD5E1" stroke-width="1.5" />
+
+            <!-- Y-Axis Labels -->
+            <text x="45" y="34" font-size="10" fill="#64748B" text-anchor="end">High</text>
+            <text x="45" y="124" font-size="10" fill="#64748B" text-anchor="end">Mod</text>
+            <text x="45" y="212" font-size="10" fill="#64748B" text-anchor="end">Low</text>
+
+            <!-- Optimal OC Window Shaded Band (Ages 35-37 -> x=312 to 364) -->
+            <rect x="305" y="22" width="68" height="188" fill="#FEE2E2" opacity="0.65" rx="6" />
+            <text x="339" y="36" font-size="9.5" font-weight="700" fill="#991B1B" text-anchor="middle">Optimal OC</text>
+            <text x="339" y="47" font-size="9" font-weight="600" fill="#991B1B" text-anchor="middle">(35–37 y)</text>
+
+            <!-- X-Axis Age Ticks (25, 30, 35, 37, 40, 45) -->
+            <text x="65" y="228" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">25y</text>
+            <text x="190" y="228" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">30y</text>
+            <text x="312" y="228" font-size="11" font-weight="700" fill="#991B1B" text-anchor="middle">35y</text>
+            <text x="364" y="228" font-size="11" font-weight="700" fill="#991B1B" text-anchor="middle">37y</text>
+            <text x="440" y="228" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">40y</text>
+            <text x="560" y="228" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">45y</text>
+
+            <!-- Quantity Curve (Steady decline) -->
+            <path class="curve-path" d="M 65 42 C 150 55, 240 82, 312 112 C 380 142, 465 178, 560 202"
+                  fill="none" stroke="#64748B" stroke-width="2.8" stroke-dasharray="6 4" stroke-linecap="round" />
+
+            <!-- Quality / Euploidy Curve (Plateau then sharp acceleration after 35) -->
+            <path class="curve-path" d="M 65 34 C 150 36, 235 45, 312 72 C 365 92, 420 145, 470 182 C 510 200, 540 206, 560 208"
+                  fill="none" stroke="#991B1B" stroke-width="3.8" stroke-linecap="round" />
+
+            <!-- Interactive Marker Dot -->
+            <g id="curveActiveMarker" transform="translate(338, 82)">
+              <circle cx="0" cy="0" r="11" fill="#991B1B" opacity="0.2">
+                <animate attributeName="r" values="8;14;8" dur="1.8s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="0" cy="0" r="5.5" fill="#991B1B" stroke="#FFFFFF" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right Interactive Age Bracket Selector & Clinical Detail -->
+        <div class="lg:col-span-5 space-y-3 anim-item delay-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-crimson">Select Age Bracket to Inspect:</div>
+          <div class="grid grid-cols-5 gap-1.5" id="ageBracketBtns">
+            <button type="button" data-bracket="0" class="age-pill px-2 py-2 rounded-xl text-xs font-bold border border-gray-200 bg-white text-charcoal hover:border-crimson transition cursor-pointer">&lt;30</button>
+            <button type="button" data-bracket="1" class="age-pill px-2 py-2 rounded-xl text-xs font-bold border border-gray-200 bg-white text-charcoal hover:border-crimson transition cursor-pointer">30–34</button>
+            <button type="button" data-bracket="2" class="age-pill px-2 py-2 rounded-xl text-xs font-bold border-2 border-crimson bg-crimson text-white transition cursor-pointer">35–37</button>
+            <button type="button" data-bracket="3" class="age-pill px-2 py-2 rounded-xl text-xs font-bold border border-gray-200 bg-white text-charcoal hover:border-crimson transition cursor-pointer">38–40</button>
+            <button type="button" data-bracket="4" class="age-pill px-2 py-2 rounded-xl text-xs font-bold border border-gray-200 bg-white text-charcoal hover:border-crimson transition cursor-pointer">&gt;40</button>
+          </div>
+
+          <div id="ageBracketDetail" class="clinical-card rounded-2xl p-4 border-l-4 border-l-crimson bg-crimson-soft/40">
+            <div class="flex items-center justify-between">
+              <span id="bracketTitle" class="text-lg font-extrabold text-crimson">35–37 years: Accelerated decline</span>
+              <span id="bracketBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-crimson text-white">Optimal OC Window</span>
+            </div>
+            <p id="bracketDesc" class="text-sm text-charcoal mt-2 leading-relaxed">
+              Often cited optimal OC window. Inflection point where oocyte euploidy decline steepens; balances biological yield with high likelihood of future utilisation.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-white border border-crimson-border p-3.5 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-md bg-crimson-deep text-white font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">!</span>
+            <p class="text-xs text-charcoal leading-relaxed">
+              Complete oocyte exhaustion and inability to achieve spontaneous or IVF pregnancy typically occurs in the mid-40s. <strong>ART cannot fully overcome age-related decline.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2 flex justify-between items-center text-xs text-slateClinical">
+        <span>Polyakov A et al. <em>Aust J Gen Pract</em>. 2023; Fritz R et al. <em>J Assist Reprod Genet</em>. 2018.</span>
+        <span class="font-semibold text-crimson">Slide 8</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 9: OVARIAN RESERVE ASSESSMENT (AMH AND AFC) ==================== -->
+    <section class="slide" data-title="Ovarian Reserve Assessment (AMH and AFC)">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Diagnostic Biomarkers</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Ovarian Reserve Assessment (AMH and AFC)</h2>
+      </header>
+
+      <div class="my-auto space-y-5 py-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson anim-item delay-2">
+            <h3 class="text-lg font-bold text-crimson mb-3">Anti-Müllerian Hormone (AMH)</h3>
+            <ul class="space-y-2.5 text-sm text-charcoal">
+              <li class="flex items-start gap-2"><span class="text-crimson font-bold">•</span><span>Useful predictor of oocyte yield</span></li>
+              <li class="flex items-start gap-2"><span class="text-crimson font-bold">•</span><span>Does <strong>NOT</strong> predict unassisted conception</span></li>
+              <li class="flex items-start gap-2"><span class="text-crimson font-bold">•</span><span>Inter-assay variability and intra-individual fluctuation</span></li>
+              <li class="flex items-start gap-2"><span class="text-crimson font-bold">•</span><span>High AMH does not guarantee a long window of good yield</span></li>
+              <li class="flex items-start gap-2 bg-crimson-soft p-2.5 rounded-xl border border-crimson-blush">
+                <span class="text-crimson-deep font-bold">★</span>
+                <span>Cut-off <strong>&gt;1.995 ng/mL</strong> associated with higher chance of reaching 60% LBR with 1 cycle (Maslow model)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson-deep anim-item delay-3">
+            <h3 class="text-lg font-bold text-crimson-deep mb-3">Antral Follicle Count (AFC)</h3>
+            <ul class="space-y-2.5 text-sm text-charcoal">
+              <li class="flex items-start gap-2"><span class="text-crimson-deep font-bold">•</span><span>Directly correlates with number of oocytes retrieved (approx. 1:1)</span></li>
+              <li class="flex items-start gap-2"><span class="text-crimson-deep font-bold">•</span><span>Complements AMH in estimating response</span></li>
+              <li class="flex items-start gap-2"><span class="text-crimson-deep font-bold">•</span><span>Cycle-day dependent; perform in early follicular phase when possible</span></li>
+              <li class="flex items-start gap-2"><span class="text-crimson-deep font-bold">•</span><span>Helps set realistic expectations for single-cycle yield</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-r from-crimson-soft to-white border border-crimson-border p-4 sm:p-5 anim-item delay-4">
+          <div class="text-xs font-bold uppercase tracking-widest text-crimson mb-1">Counselling Point</div>
+          <p class="text-sm text-charcoal leading-relaxed">
+            <strong>AMH and AFC estimate quantity, not quality.</strong> Age remains the dominant determinant of oocyte competence and euploidy. At-home AMH tests require professional interpretation to avoid false reassurance or unnecessary anxiety.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Polyakov A et al. <em>Aust J Gen Pract</em>. 2023.</span>
+        <span class="font-semibold text-crimson">Slide 9</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 10: OPTIMAL AGE WINDOW FOR PLANNED OC ==================== -->
+    <section class="slide" data-title="Optimal Age Window for Planned OC">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Cost-Effectiveness &amp; Timing</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Optimal Age Window for Planned OC</h2>
+        <p class="text-sm text-slateClinical mt-1">Cost-effectiveness and utilisation data suggest the most balanced window is approximately 35–37 years. Younger ages yield higher success but lower utilisation; older ages reduce both yield and live-birth probability.</p>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-3 gap-5 py-3">
+        <div class="clinical-card rounded-2xl p-6 flex flex-col justify-between anim-item delay-2">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gray-100 text-charcoal text-sm font-bold">&lt;30 years</span>
+            <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold uppercase text-emerald-700">Advantage</div>
+              <p class="text-sm font-medium text-charcoal mt-1">Highest oocyte quality and quantity</p>
+            </div>
+            <div class="mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-xs font-bold uppercase text-amber-800">Limitation</div>
+              <p class="text-sm font-medium text-charcoal mt-1">Very low utilisation; cost-ineffective for many</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 border-2 border-crimson bg-crimson-soft/40 shadow-md flex flex-col justify-between relative anim-item delay-3">
+          <div class="absolute -top-3 right-4 bg-crimson text-white text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full">Optimal Balance</div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-crimson text-white text-sm font-bold">32–38 years</span>
+            <div class="mt-4 p-3.5 rounded-xl bg-white border border-crimson-blush">
+              <div class="text-xs font-bold uppercase text-crimson">Advantage</div>
+              <p class="text-sm font-semibold text-charcoal mt-1">Best balance of success vs likelihood of use</p>
+            </div>
+            <div class="mt-3 p-3.5 rounded-xl bg-white border border-gray-200">
+              <div class="text-xs font-bold uppercase text-slateClinical">Limitation</div>
+              <p class="text-sm font-medium text-charcoal mt-1">Still may need more than 1 cycle; individualise by AMH</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex flex-col justify-between anim-item delay-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-crimson-deep text-white text-sm font-bold">&gt;40 years</span>
+            <div class="mt-4 p-3.5 rounded-xl bg-gray-50 border border-gray-200">
+              <div class="text-xs font-bold uppercase text-charcoal">Advantage</div>
+              <p class="text-sm font-medium text-charcoal mt-1">May be considered case-by-case</p>
+            </div>
+            <div class="mt-3 p-3.5 rounded-xl bg-crimson-soft border border-crimson-border">
+              <div class="text-xs font-bold uppercase text-crimson-deep">Limitation</div>
+              <p class="text-sm font-medium text-charcoal mt-1">Low success; no live births reported at or after 44 in Cascante series</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Polyakov A et al. <em>Aust J Gen Pract</em>. 2023; Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024.</span>
+        <span class="font-semibold text-crimson">Slide 10</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 11: LIVE GOLDMAN CALCULATOR + FULL REFERENCE TABLE ==================== -->
+    <section class="slide" data-title="Number of Mature Oocytes Required (Calculator)">
+      <header class="border-b border-crimson-blush pb-2.5 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Interactive Predictive Tool &amp; Reference Table</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-charcoal mt-0.5">Number of Mature Oocytes Required</h2>
+        <p class="text-xs text-slateClinical">Approximate probability of at least 1 live birth by age at freezing and number of mature oocytes cryopreserved (model-based)</p>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-center py-2">
+        <!-- Left: Live Goldman Model Simulator -->
+        <div class="lg:col-span-5 clinical-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-crimson space-y-4 anim-item delay-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-crimson">Live Goldman Estimator</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-crimson-soft text-crimson-deep">Goldman et al. 2017</span>
+          </div>
+
+          <!-- Radial Gauge -->
+          <div class="flex items-center gap-4 bg-crimson-soft/50 p-3.5 rounded-2xl border border-crimson-blush">
+            <div class="relative w-24 h-24 flex-shrink-0">
+              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#FEE2E2" stroke-width="10" />
+                <circle id="goldmanRing" cx="50" cy="50" r="40" fill="none" stroke="#991B1B" stroke-width="10"
+                        stroke-dasharray="251.2" stroke-dashoffset="55.3" stroke-linecap="round"
+                        style="transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="goldmanPctText" class="text-2xl font-extrabold text-crimson">78%</span>
+                <span class="text-[9px] font-bold uppercase text-slateClinical">≥1 Live Birth</span>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-charcoal">
+                Age <span id="goldmanAgeLabel" class="text-crimson">36</span> yrs • <span id="goldmanEggsLabel" class="text-crimson">15</span> MII Eggs
+              </div>
+              <p id="goldmanContextNote" class="text-xs text-slateClinical leading-snug">
+                Balanced mid-30s profile; 15 mature oocytes yield a ~78% model-predicted probability of ≥1 live birth.
+              </p>
+            </div>
+          </div>
+
+          <!-- Age Slider -->
+          <div>
+            <div class="flex justify-between text-xs font-bold text-charcoal mb-1.5">
+              <span>Patient Age at Freezing</span>
+              <span class="text-crimson"><span id="goldmanAgeVal">36</span> years</span>
+            </div>
+            <input id="goldmanAgeSlider" type="range" min="0" max="6" step="1" value="3" class="crimson-slider" />
+            <div class="flex justify-between text-[10px] text-slateClinical mt-1 font-medium">
+              <span>30</span><span>32</span><span>34</span><span>36</span><span>38</span><span>40</span><span>42</span>
+            </div>
+          </div>
+
+          <!-- Oocytes Slider -->
+          <div>
+            <div class="flex justify-between text-xs font-bold text-charcoal mb-1.5">
+              <span>Mature (MII) Oocytes Banked</span>
+              <span class="text-crimson"><span id="goldmanEggsVal">15</span> oocytes</span>
+            </div>
+            <input id="goldmanEggsSlider" type="range" min="0" max="4" step="1" value="2" class="crimson-slider" />
+            <div class="flex justify-between text-[10px] text-slateClinical mt-1 font-medium">
+              <span>5</span><span>10</span><span>15</span><span>20</span><span>25</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Full 7x5 Reference Matrix with Active Cell Highlight -->
+        <div class="lg:col-span-7 overflow-x-auto anim-item delay-3">
+          <div class="min-w-[440px] rounded-2xl border border-crimson-border overflow-hidden shadow-sm bg-white">
+            <table id="goldmanTable" class="w-full text-center border-collapse">
+              <thead>
+                <tr class="bg-crimson-deep text-white text-xs uppercase tracking-wider">
+                  <th class="py-2.5 px-3 text-left font-bold">Age</th>
+                  <th class="py-2.5 px-2 font-bold">5 eggs</th>
+                  <th class="py-2.5 px-2 font-bold">10 eggs</th>
+                  <th class="py-2.5 px-2 font-bold">15 eggs</th>
+                  <th class="py-2.5 px-2 font-bold">20 eggs</th>
+                  <th class="py-2.5 px-2 font-bold">25 eggs</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200 text-xs sm:text-sm font-semibold">
+                <tr data-row="0">
+                  <td class="py-2 px-3 text-left font-bold text-charcoal bg-gray-50">30</td>
+                  <td data-col="0" class="py-2 px-2">64%</td>
+                  <td data-col="1" class="py-2 px-2">87%</td>
+                  <td data-col="2" class="py-2 px-2">95%</td>
+                  <td data-col="3" class="py-2 px-2">98%</td>
+                  <td data-col="4" class="py-2 px-2">99%</td>
+                </tr>
+                <tr data-row="1">
+                  <td class="py-2 px-3 text-left font-bold text-charcoal bg-gray-50">32</td>
+                  <td data-col="0" class="py-2 px-2">55%</td>
+                  <td data-col="1" class="py-2 px-2">80%</td>
+                  <td data-col="2" class="py-2 px-2">91%</td>
+                  <td data-col="3" class="py-2 px-2">96%</td>
+                  <td data-col="4" class="py-2 px-2">98%</td>
+                </tr>
+                <tr data-row="2">
+                  <td class="py-2 px-3 text-left font-bold text-charcoal bg-gray-50">34</td>
+                  <td data-col="0" class="py-2 px-2">47%</td>
+                  <td data-col="1" class="py-2 px-2">72%</td>
+                  <td data-col="2" class="py-2 px-2">85%</td>
+                  <td data-col="3" class="py-2 px-2">92%</td>
+                  <td data-col="4" class="py-2 px-2">96%</td>
+                </tr>
+                <tr data-row="3">
+                  <td class="py-2 px-3 text-left font-bold text-charcoal bg-gray-50">36</td>
+                  <td data-col="0" class="py-2 px-2">40%</td>
+                  <td data-col="1" class="py-2 px-2">64%</td>
+                  <td data-col="2" class="py-2 px-2">78%</td>
+                  <td data-col="3" class="py-2 px-2">87%</td>
+                  <td data-col="4" class="py-2 px-2">92%</td>
+                </tr>
+                <tr data-row="4">
+                  <td class="py-2 px-3 text-left font-bold text-charcoal bg-gray-50">38</td>
+                  <td data-col="0" class="py-2 px-2">26%</td>
+                  <td data-col="1" class="py-2 px-2">44%</td>
+                  <td data-col="2" class="py-2 px-2">59%</td>
+                  <td data-col="3" class="py-2 px-2">69%</td>
+                  <td data-col="4" class="py-2 px-2">77%</td>
+                </tr>
+                <tr data-row="5">
+                  <td class="py-2 px-3 text-left font-bold text-charcoal bg-gray-50">40</td>
+                  <td data-col="0" class="py-2 px-2">17%</td>
+                  <td data-col="1" class="py-2 px-2">31%</td>
+                  <td data-col="2" class="py-2 px-2">42%</td>
+                  <td data-col="3" class="py-2 px-2">52%</td>
+                  <td data-col="4" class="py-2 px-2">60%</td>
+                </tr>
+                <tr data-row="6">
+                  <td class="py-2 px-3 text-left font-bold text-charcoal bg-gray-50">42</td>
+                  <td data-col="0" class="py-2 px-2">10%</td>
+                  <td data-col="1" class="py-2 px-2">19%</td>
+                  <td data-col="2" class="py-2 px-2">28%</td>
+                  <td data-col="3" class="py-2 px-2">35%</td>
+                  <td data-col="4" class="py-2 px-2">42%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slateClinical mt-2 text-right">Click any cell in the table or drag sliders to update the model gauge.</p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2 flex justify-between items-center text-xs text-slateClinical">
+        <span>Polyakov A et al. <em>Aust J Gen Pract</em>. 2023 (adapted from Goldman RH et al. <em>Hum Reprod</em>. 2017).</span>
+        <span class="font-semibold text-crimson">Slide 11</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 12: MODEL PREDICTIONS VS OBSERVED OUTCOMES ==================== -->
+    <section class="slide" data-title="Model Predictions vs Observed Outcomes">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Evidence Appraisal</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Model Predictions vs Observed Outcomes</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-6 py-3">
+        <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-slate-600 anim-item delay-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slateClinical">Theoretical Calculators</span>
+          <h3 class="text-xl font-bold text-charcoal mt-1 mb-4">Model-based tools</h3>
+          <ul class="space-y-3 text-sm text-charcoal">
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">•</span><span><strong>Brigham and Women's Egg Freezing Counseling Tool</strong> (Goldman et al.)</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">•</span><span>Incorporates age + number of mature oocytes +/- PGT-A assumptions</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">•</span><span>May overestimate success in older women with diminished reserve</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">•</span><span>Assumes high thaw survival (about 95% under 36 y)</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">•</span><span>Useful for shared decision-making but not individual guarantees</span></li>
+            <li class="flex items-start gap-2.5 bg-gray-50 p-2.5 rounded-xl border border-gray-200"><span class="text-crimson font-bold">•</span><span><strong>Maslow model:</strong> AMH &gt;1.995 ng/mL predicts higher chance of 60% LBR with 1 cycle</span></li>
+          </ul>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson bg-crimson-soft/30 anim-item delay-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-crimson">Real-World Cohort Data</span>
+          <h3 class="text-xl font-bold text-charcoal mt-1 mb-4">Observed clinical series</h3>
+          <div class="space-y-3 text-sm text-charcoal">
+            <div class="p-3 rounded-xl bg-white border border-crimson-blush">
+              <div class="font-bold text-crimson-deep">Cascante (NYU, 2005–2020):</div>
+              <ul class="mt-1.5 space-y-1 text-xs sm:text-sm">
+                <li>• LBR <strong>51%</strong> if first cycle under 38 y; <strong>34%</strong> if 38–40 y; <strong>23%</strong> if 41 or older</li>
+                <li>• <strong>No live births</strong> from oocytes frozen at or after 44 y</li>
+                <li>• At least 20 oocytes under 38 y: <strong>about 70%</strong> chance of at least 1 LB</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-gray-200">
+              <p><strong>Leung et al.:</strong> 7.4% returned; overall LB 32%</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-gray-200">
+              <p><strong>Meta-analysis:</strong> 11.1% return; LB 28% (<strong>52%</strong> at or under 35 vs <strong>19%</strong> at or over 40)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Cascante SD et al. <em>Fertil Steril</em>. 2022.</span>
+        <span class="font-semibold text-crimson">Slide 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 13: ATTRITION FROM OOCYTE TO LIVE BIRTH (INTERACTIVE SIMULATOR) ==================== -->
+    <section class="slide" data-title="The Journey: Attrition from Oocyte to Live Birth">
+      <header class="border-b border-crimson-blush pb-2.5 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Interactive Biological Cascade Simulator</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-charcoal mt-0.5">The Journey: Attrition from Oocyte to Live Birth</h2>
+        <p class="text-xs sm:text-sm text-slateClinical">Every step carries attrition — eggs do not equal embryos, and embryos do not equal babies.</p>
+      </header>
+
+      <div class="my-auto space-y-3.5 py-2">
+        <!-- Simulator Controls Bar -->
+        <div class="clinical-card rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-crimson-soft/40 border-crimson-border anim-item delay-2">
+          <div class="flex-1">
+            <div class="flex justify-between text-xs font-bold text-charcoal mb-1">
+              <span>Starting Mature (MII) Oocytes</span>
+              <span class="text-crimson text-sm"><span id="attritionEggsVal">15</span> MII Oocytes</span>
+            </div>
+            <input id="attritionEggsSlider" type="range" min="5" max="30" step="1" value="15" class="crimson-slider" />
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+            <span class="text-xs font-bold text-charcoal whitespace-nowrap">Age Group:</span>
+            <div class="flex gap-1.5" id="attritionAgeGroup">
+              <button type="button" data-age="u35" class="attr-age-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-charcoal cursor-pointer">&lt;35y</button>
+              <button type="button" data-age="35_37" class="attr-age-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border-2 border-crimson bg-crimson text-white cursor-pointer">35–37y</button>
+              <button type="button" data-age="38_40" class="attr-age-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-charcoal cursor-pointer">38–40y</button>
+              <button type="button" data-age="o41" class="attr-age-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-charcoal cursor-pointer">≥41y</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Stage Animated Attrition Bars -->
+        <div class="clinical-card rounded-2xl p-4 space-y-2.5 anim-item delay-3" id="attritionFunnelBars">
+          <!-- Stage 1 -->
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-4 sm:col-span-3 font-bold text-charcoal">1. Mature oocytes <span class="text-[10px] font-normal text-slateClinical">(MII only)</span></div>
+            <div class="col-span-6 sm:col-span-7 h-5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="barStage1" class="h-full bg-crimson-deep rounded-full transition-all duration-500" style="width: 100%;"></div>
+            </div>
+            <div id="valStage1" class="col-span-2 text-right font-extrabold text-crimson-deep">15.0</div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-4 sm:col-span-3 font-bold text-charcoal">2. Survive thaw <span class="text-[10px] font-normal text-slateClinical">(80–97%)</span></div>
+            <div class="col-span-6 sm:col-span-7 h-5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="barStage2" class="h-full bg-crimson rounded-full transition-all duration-500" style="width: 90%;"></div>
+            </div>
+            <div id="valStage2" class="col-span-2 text-right font-extrabold text-crimson">~13.5</div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-4 sm:col-span-3 font-bold text-charcoal">3. Fertilise (ICSI) <span class="text-[10px] font-normal text-slateClinical">(Variable)</span></div>
+            <div class="col-span-6 sm:col-span-7 h-5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="barStage3" class="h-full bg-crimson-bright rounded-full transition-all duration-500" style="width: 68%;"></div>
+            </div>
+            <div id="valStage3" class="col-span-2 text-right font-extrabold text-crimson-bright">~10.1</div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-4 sm:col-span-3 font-bold text-charcoal">4. Blastocyst <span class="text-[10px] font-normal text-slateClinical">(Further loss)</span></div>
+            <div class="col-span-6 sm:col-span-7 h-5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="barStage4" class="h-full bg-red-500 rounded-full transition-all duration-500" style="width: 34%;"></div>
+            </div>
+            <div id="valStage4" class="col-span-2 text-right font-extrabold text-red-700">~5.1</div>
+          </div>
+
+          <!-- Stage 5 -->
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-4 sm:col-span-3 font-bold text-charcoal">5. Euploid (+/-PGT) <span class="text-[10px] font-normal text-slateClinical">(Age-dep.)</span></div>
+            <div class="col-span-6 sm:col-span-7 h-5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="barStage5" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 19%;"></div>
+            </div>
+            <div id="valStage5" class="col-span-2 text-right font-extrabold text-rose-800">~2.8</div>
+          </div>
+
+          <!-- Stage 6 -->
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-4 sm:col-span-3 font-bold text-crimson-deep">6. Implant &amp; LB <span class="text-[10px] font-normal text-slateClinical">(Final step)</span></div>
+            <div class="col-span-6 sm:col-span-7 h-5 bg-crimson-soft rounded-full overflow-hidden border border-crimson-border">
+              <div id="barStage6" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 11%;"></div>
+            </div>
+            <div id="valStage6" class="col-span-2 text-right font-extrabold text-emerald-700">~1.6 LB</div>
+          </div>
+        </div>
+
+        <!-- Practical Counselling Statement -->
+        <div class="rounded-xl bg-crimson-soft border-l-4 border-crimson px-4 py-3 anim-item delay-4">
+          <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
+            <strong>Practical counselling statement:</strong> Even with a good number of mature oocytes, some will not survive warming, some will not fertilise, some embryos will arrest, and not every euploid embryo will implant. <strong>Multiple cycles are often required</strong> to reach a reasonable cumulative chance of live birth.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2 flex justify-between items-center text-xs text-slateClinical">
+        <span>Polyakov A et al. <em>Aust J Gen Pract</em>. 2023; Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024.</span>
+        <span class="font-semibold text-crimson">Slide 13</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 14: OBSERVED LIVE-BIRTH RATES BY AGE AT FREEZING ==================== -->
+    <section class="slide" data-title="Observed Live-Birth Rates by Age at Freezing">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Empirical Outcomes</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Observed Live-Birth Rates by Age at Freezing</h2>
+      </header>
+
+      <div class="my-auto space-y-5 py-3">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="clinical-card rounded-2xl p-5 border-t-4 border-t-crimson anim-item delay-1">
+            <div class="text-4xl sm:text-5xl font-extrabold text-crimson"><span class="count-up" data-target="51">51</span>%</div>
+            <div class="text-sm font-bold text-charcoal mt-2">Under 38 years</div>
+            <div class="text-xs text-slateClinical mt-0.5">First OC cycle</div>
+            <div class="mt-3 h-2 bg-crimson-soft rounded-full overflow-hidden">
+              <div class="h-full bg-crimson bar-fill" style="--target-width: 51%;"></div>
+            </div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-t-4 border-t-crimson-bright anim-item delay-2">
+            <div class="text-4xl sm:text-5xl font-extrabold text-crimson-bright"><span class="count-up" data-target="34">34</span>%</div>
+            <div class="text-sm font-bold text-charcoal mt-2">38–40 years</div>
+            <div class="text-xs text-slateClinical mt-0.5">First OC cycle</div>
+            <div class="mt-3 h-2 bg-crimson-soft rounded-full overflow-hidden">
+              <div class="h-full bg-crimson-bright bar-fill" style="--target-width: 34%;"></div>
+            </div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-t-4 border-t-crimson-deep anim-item delay-3">
+            <div class="text-4xl sm:text-5xl font-extrabold text-crimson-deep"><span class="count-up" data-target="23">23</span>%</div>
+            <div class="text-sm font-bold text-charcoal mt-2">41 or older</div>
+            <div class="text-xs text-slateClinical mt-0.5">First OC cycle</div>
+            <div class="mt-3 h-2 bg-crimson-soft rounded-full overflow-hidden">
+              <div class="h-full bg-crimson-deep bar-fill" style="--target-width: 23%;"></div>
+            </div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-t-4 border-t-gray-700 bg-gray-50 anim-item delay-4">
+            <div class="text-4xl sm:text-5xl font-extrabold text-gray-800">0%</div>
+            <div class="text-sm font-bold text-charcoal mt-2">44 or older</div>
+            <div class="text-xs text-crimson font-semibold mt-0.5">No live births reported</div>
+            <div class="mt-3 h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gray-600 bar-fill" style="--target-width: 2%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-5 anim-item delay-5">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-crimson mb-3">Additional Observed Data</h3>
+          <ul class="space-y-2 text-sm text-charcoal">
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">•</span><span>Duration of cryopreservation did not influence LBR in Cascante series</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">•</span><span>Meta-analysis return rate about 11%; among returners, LB <strong>52%</strong> if frozen at or under 35 y vs <strong>19%</strong> if at or over 40 y</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">•</span><span>Clinic-specific laboratory performance (vitrification, culture) materially affects outcomes</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Cascante SD et al. <em>Fertil Steril</em>. 2022; Hirsch A et al. <em>Hum Reprod Update</em>. 2024.</span>
+        <span class="font-semibold text-crimson">Slide 14</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 15: WHY MORE THAN ONE CYCLE MAY BE NEEDED ==================== -->
+    <section class="slide" data-title="Why More Than One Cycle May Be Needed">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Cycle Planning</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Why More Than One Cycle May Be Needed</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5 py-3">
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="1">
+          <span class="w-11 h-11 rounded-2xl bg-crimson text-white font-extrabold text-lg flex items-center justify-center flex-shrink-0">1</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Age-dependent yield</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Women 38 or older retrieve fewer oocytes per cycle (e.g., <strong>15.2 vs 18.4</strong> in Leung cohort)</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="2">
+          <span class="w-11 h-11 rounded-2xl bg-crimson-deep text-white font-extrabold text-lg flex items-center justify-center flex-shrink-0">2</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Target oocyte number</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Models often recommend <strong>15–25 mature oocytes</strong> for meaningful cumulative LBR, especially after 35</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="3">
+          <span class="w-11 h-11 rounded-2xl bg-crimson text-white font-extrabold text-lg flex items-center justify-center flex-shrink-0">3</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Biological variability</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Oocyte competence cannot be assessed before fertilisation; quality declines with age</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="4">
+          <span class="w-11 h-11 rounded-2xl bg-crimson-deep text-white font-extrabold text-lg flex items-center justify-center flex-shrink-0">4</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Patient goals</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Desire for more than one child multiplies the number of oocytes required</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Leung AQ et al. <em>Reprod Biomed Online</em>. 2021.</span>
+        <span class="font-semibold text-crimson">Slide 15</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 16: PROCEDURAL RISKS AND SAFETY ==================== -->
+    <section class="slide" data-title="Procedural Risks and Safety">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Safety &amp; Informed Consent</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Procedural Risks and Safety</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-3 gap-5 py-3">
+        <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson anim-item delay-2">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-crimson-soft text-crimson text-xs font-bold mb-3">Stimulation Phase</span>
+          <h3 class="text-lg font-bold text-charcoal">Ovarian hyperstimulation</h3>
+          <p class="text-sm text-slateClinical mt-2.5 leading-relaxed">
+            Most common clinically significant risk of stimulation. With modern antagonist protocols and agonist triggers, severe OHSS is uncommon in elective OC.
+          </p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson-deep anim-item delay-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-crimson-soft text-crimson-deep text-xs font-bold mb-3">~0.4% Incidence</span>
+          <h3 class="text-lg font-bold text-charcoal">Retrieval complications</h3>
+          <p class="text-sm text-slateClinical mt-2.5 leading-relaxed">
+            Infection, bleeding, pain, anaesthetic issues: <strong>about 0.4%</strong> of retrievals; <strong>about 0.1%</strong> require further surgical intervention.
+          </p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson-bright anim-item delay-4">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-crimson-soft text-crimson-bright text-xs font-bold mb-3">Mandatory Disclosure</span>
+          <h3 class="text-lg font-bold text-charcoal">Process failure risks</h3>
+          <p class="text-sm text-slateClinical mt-2.5 leading-relaxed">
+            Cycle cancellation, poor oocyte survival at thaw, failed fertilisation, no blastocysts, no pregnancy or pregnancy loss — all must be disclosed.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Polyakov A et al. <em>Aust J Gen Pract</em>. 2023; Reich JA et al. <em>Fertil Steril</em>. 2022.</span>
+        <span class="font-semibold text-crimson">Slide 16</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 17: RISKS OF PREGNANCY AT ADVANCED MATERNAL AGE ==================== -->
+    <section class="slide" data-title="Risks of Pregnancy at Advanced Maternal Age">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Obstetric Counselling</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Risks of Pregnancy at Advanced Maternal Age</h2>
+        <p class="text-sm text-slateClinical mt-1">Many patients will use oocytes years later; age-related obstetric risks remain relevant to counselling.</p>
+      </header>
+
+      <div class="my-auto space-y-5 py-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="clinical-card rounded-xl p-4 flex items-center gap-3 anim-item delay-1">
+            <span class="w-8 h-8 rounded-lg bg-crimson-soft text-crimson font-bold flex items-center justify-center flex-shrink-0">1</span>
+            <span class="text-sm font-semibold text-charcoal">Miscarriage and chromosomal abnormalities</span>
+          </div>
+          <div class="clinical-card rounded-xl p-4 flex items-center gap-3 anim-item delay-2">
+            <span class="w-8 h-8 rounded-lg bg-crimson-soft text-crimson font-bold flex items-center justify-center flex-shrink-0">2</span>
+            <span class="text-sm font-semibold text-charcoal">Fetal growth restriction</span>
+          </div>
+          <div class="clinical-card rounded-xl p-4 flex items-center gap-3 anim-item delay-3">
+            <span class="w-8 h-8 rounded-lg bg-crimson-soft text-crimson font-bold flex items-center justify-center flex-shrink-0">3</span>
+            <span class="text-sm font-semibold text-charcoal">Pre-term labour</span>
+          </div>
+          <div class="clinical-card rounded-xl p-4 flex items-center gap-3 anim-item delay-4">
+            <span class="w-8 h-8 rounded-lg bg-crimson-soft text-crimson font-bold flex items-center justify-center flex-shrink-0">4</span>
+            <span class="text-sm font-semibold text-charcoal">Pre-eclampsia and gestational diabetes</span>
+          </div>
+          <div class="clinical-card rounded-xl p-4 flex items-center gap-3 anim-item delay-5">
+            <span class="w-8 h-8 rounded-lg bg-crimson-soft text-crimson font-bold flex items-center justify-center flex-shrink-0">5</span>
+            <span class="text-sm font-semibold text-charcoal">Higher caesarean rate</span>
+          </div>
+          <div class="clinical-card rounded-xl p-4 flex items-center gap-3 anim-item delay-6">
+            <span class="w-8 h-8 rounded-lg bg-crimson-soft text-crimson font-bold flex items-center justify-center flex-shrink-0">6</span>
+            <span class="text-sm font-semibold text-charcoal">Placental abruption and PPH</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-crimson-soft border-l-4 border-crimson-deep p-5 anim-item delay-7">
+          <p class="text-sm sm:text-base text-charcoal leading-relaxed">
+            <strong>Fertility centres should define an upper age limit for thaw and transfer.</strong> Discussion of offspring wellbeing (including risk of early parental death) belongs in pre-freezing counselling.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Ethics Committee ASRM. <em>Fertil Steril</em>. 2016.</span>
+        <span class="font-semibold text-crimson">Slide 17</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 18: FINANCIAL CONSIDERATIONS (INDIA COST & CYCLE ESTIMATOR) ==================== -->
+    <section class="slide" data-title="Financial Considerations & Cost Estimator">
+      <header class="border-b border-crimson-blush pb-2.5 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Health Economics &amp; Interactive Estimator</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-charcoal mt-0.5">Financial Considerations</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-5 py-2">
+        <!-- Left: Interactive India Cost & Cycle Estimator -->
+        <div class="lg:col-span-6 clinical-card rounded-2xl p-5 border-t-4 border-t-crimson space-y-4 anim-item delay-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-crimson">India Cost &amp; Cycle Estimator (2026)</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-crimson-soft text-crimson-deep">Base: ₹1–2.5L / cycle</span>
+          </div>
+
+          <!-- Total Output Box -->
+          <div class="rounded-2xl bg-gradient-to-br from-crimson-deep to-crimson text-white p-4 shadow-md">
+            <div class="text-xs uppercase tracking-wider text-crimson-blush font-semibold">Estimated Total Pathway Range</div>
+            <div id="costTotalRange" class="text-2xl sm:text-3xl font-extrabold mt-1">₹1.85 – ₹4.10 Lakh</div>
+            <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-white/20 text-[11px]">
+              <div>
+                <div class="text-crimson-blush">OC Cycle(s)</div>
+                <div id="costCyclesSub" class="font-bold">₹1.0 – ₹2.5L</div>
+              </div>
+              <div>
+                <div class="text-crimson-blush">Downstream ART</div>
+                <div id="costDownstreamSub" class="font-bold">₹0.65 – ₹1.2L</div>
+              </div>
+              <div>
+                <div class="text-crimson-blush">Cryostorage</div>
+                <div id="costStorageSub" class="font-bold">₹0.2 – ₹0.4L</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-charcoal mb-1.5">Stimulation Cycles</label>
+              <div class="grid grid-cols-3 gap-1.5" id="costCyclesGroup">
+                <button type="button" data-cycles="1" class="cost-cycle-btn py-1.5 rounded-lg text-xs font-bold border-2 border-crimson bg-crimson text-white cursor-pointer">1 Cycle</button>
+                <button type="button" data-cycles="2" class="cost-cycle-btn py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-charcoal cursor-pointer">2 Cycles</button>
+                <button type="button" data-cycles="3" class="cost-cycle-btn py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-charcoal cursor-pointer">3 Cycles</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-charcoal mb-1.5">PGT-A Testing</label>
+              <div class="grid grid-cols-2 gap-1.5" id="costPgtGroup">
+                <button type="button" data-pgt="no" class="cost-pgt-btn py-1.5 rounded-lg text-xs font-bold border-2 border-crimson bg-crimson text-white cursor-pointer">Exclude</button>
+                <button type="button" data-pgt="yes" class="cost-pgt-btn py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-charcoal cursor-pointer">Include</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-charcoal mb-1">
+              <span>Cryostorage Duration</span>
+              <span class="text-crimson"><span id="costYearsVal">2</span> Years</span>
+            </div>
+            <input id="costYearsSlider" type="range" min="1" max="10" step="1" value="2" class="crimson-slider" />
+            <div class="flex justify-between text-[10px] text-slateClinical mt-0.5">
+              <span>1 yr</span><span>5 yrs</span><span>10 yrs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Downstream Breakdown & Counselling Implications -->
+        <div class="lg:col-span-6 clinical-card rounded-2xl p-5 flex flex-col justify-between anim-item delay-3">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest text-crimson mb-2">Downstream Costs Included</h3>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-crimson-soft text-crimson-deep text-xs font-semibold">Thaw + ICSI + culture</span>
+              <span class="px-2.5 py-1 rounded-full bg-crimson-soft text-crimson-deep text-xs font-semibold">PGT-A (if chosen)</span>
+              <span class="px-2.5 py-1 rounded-full bg-crimson-soft text-crimson-deep text-xs font-semibold">Embryo transfer</span>
+              <span class="px-2.5 py-1 rounded-full bg-crimson-soft text-crimson-deep text-xs font-semibold">Annual storage fees</span>
+            </div>
+
+            <h3 class="text-base font-bold text-charcoal mb-2.5">Counselling Implications</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm text-charcoal">
+              <div class="p-3 rounded-xl bg-crimson-soft/60 border border-crimson-blush">
+                Financial and time constraints are leading reasons women counselled about OC ultimately do not proceed
+              </div>
+              <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                Employer coverage is increasingly influencing timing decisions
+              </div>
+              <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                Cost-effectiveness models favour freezing in the early-to-mid 30s versus multiple IVF cycles at advanced age
+              </div>
+              <div class="p-3 rounded-xl bg-crimson-soft/60 border border-crimson-blush font-medium">
+                Disposal options (donation, research) should be discussed up front
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2 flex flex-wrap justify-between items-center text-xs text-slateClinical gap-2">
+        <span>Polyakov A et al. <em>Aust J Gen Pract</em>. 2023; Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Fertilia (2026).</span>
+        <span class="font-semibold text-crimson">Slide 18</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 19: PSYCHOLOGICAL CONSIDERATIONS AND DECISION REGRET ==================== -->
+    <section class="slide" data-title="Psychological Considerations and Decision Regret">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Psychosocial Wellbeing</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Psychological Considerations and Decision Regret</h2>
+      </header>
+
+      <div class="my-auto space-y-5 py-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson anim-item delay-2">
+            <h3 class="text-lg font-bold text-crimson mb-3">UCSF Survey Findings</h3>
+            <ul class="space-y-3 text-sm text-charcoal">
+              <li class="flex items-start gap-2.5">
+                <span class="text-crimson font-bold">•</span>
+                <span>Almost half of women reported decision regret after elective OC in an early survey (low yield, inadequate counselling, lack of emotional support)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-crimson font-bold">•</span>
+                <span>Later prospective data: moderate–severe regret only <strong>9%</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-crimson-soft p-3 rounded-xl border border-crimson-blush">
+                <span class="text-crimson-deep font-bold">!</span>
+                <span><strong>51%</strong> of women counselled but who did not freeze later regretted not proceeding</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-6 border-t-4 border-t-crimson-deep anim-item delay-3">
+            <h3 class="text-lg font-bold text-crimson-deep mb-3">Protective Factors</h3>
+            <ul class="space-y-2.5 text-sm text-charcoal">
+              <li class="flex items-start gap-2.5"><span class="text-crimson-deep font-bold">✓</span><span>Thorough pre-treatment counselling</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson-deep font-bold">✓</span><span>Realistic expectation setting</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson-deep font-bold">✓</span><span>Access to emotional support during process</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson-deep font-bold">✓</span><span>Clear discussion of possible need for multiple cycles</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson-deep font-bold">✓</span><span>Acknowledgement that non-use is common and acceptable</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-r from-crimson-soft to-white border border-crimson-border p-4 sm:p-5 anim-item delay-4">
+          <p class="text-sm sm:text-base text-charcoal font-medium">
+            <strong class="text-crimson-deep">Peace of mind is a legitimate outcome</strong> of planned OC even if oocytes are never used. Counselling should validate this benefit while avoiding over-promising biological success.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Greenwood EA et al. <em>Fertil Steril</em>. 2018.</span>
+        <span class="font-semibold text-crimson">Slide 19</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 20: INTERACTIVE SVG FERTILITY NEEDS PRISM ==================== -->
+    <section class="slide" data-title="Interactive Fertility Needs Prism">
+      <header class="border-b border-crimson-blush pb-2.5 flex flex-wrap justify-between items-center gap-2 anim-item delay-1">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson">Interactive Care Architecture</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-charcoal mt-0.5">Fertility Needs Prism</h2>
+        </div>
+        <span class="text-xs font-semibold text-crimson bg-crimson-soft px-3 py-1 rounded-full border border-crimson-border">Click any refracted beam to inspect</span>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-center py-2">
+        <!-- SVG Prism -->
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-crimson-blush p-3 sm:p-4 shadow-sm anim-item delay-2">
+          <svg viewBox="0 0 900 410" class="w-full h-auto" role="img" aria-label="Interactive Fertility Needs Prism refracting into five clinical pillars">
+            <defs>
+              <linearGradient id="beamIn" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FEF2F4" stop-opacity="0.2" />
+                <stop offset="50%" stop-color="#B91C1C" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#991B1B" stop-opacity="1" />
+              </linearGradient>
+              <linearGradient id="prismFace" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="55%" stop-color="#FEF2F2" />
+                <stop offset="100%" stop-color="#FEE2E2" />
+              </linearGradient>
+              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#7F1D1D" flood-opacity="0.12" />
+              </filter>
+            </defs>
+
+            <!-- Incoming Fertility Needs Beam -->
+            <polygon points="25,182 310,182 298,218 25,218" fill="url(#beamIn)" />
+            <text x="150" y="205" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Fertility Needs</text>
+
+            <!-- Refracted Rays -->
+            <polygon id="ray-0" class="prism-ray transition-opacity duration-300" points="390,170 555,36 555,62 398,180" fill="#FEE2E2" opacity="0.55" />
+            <polygon id="ray-1" class="prism-ray transition-opacity duration-300" points="398,180 555,114 555,140 407,192" fill="#FECACA" opacity="0.55" />
+            <polygon id="ray-2" class="prism-ray transition-opacity duration-300" points="407,192 555,192 555,218 415,205" fill="#B91C1C" opacity="0.95" />
+            <polygon id="ray-3" class="prism-ray transition-opacity duration-300" points="415,205 555,270 555,296 423,218" fill="#991B1B" opacity="0.55" />
+            <polygon id="ray-4" class="prism-ray transition-opacity duration-300" points="423,218 555,348 555,374 432,232" fill="#7F1D1D" opacity="0.55" />
+
+            <!-- Central Prism -->
+            <polygon points="350,85 250,305 450,305" fill="url(#prismFace)" stroke="#991B1B" stroke-width="3" filter="url(#softShadow)" />
+            <line x1="350" y1="85" x2="360" y2="305" stroke="#FECACA" stroke-width="1.5" />
+
+            <!-- Clickable Pillar 1 -->
+            <g class="prism-beam cursor-pointer" data-beam="0" transform="translate(555, 24)">
+              <rect x="0" y="0" width="245" height="48" rx="24" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5" filter="url(#softShadow)" />
+              <text x="122" y="29" fill="#1E242B" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">1. Counseling &amp; Info</text>
+              <circle cx="272" cy="24" r="18" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8" />
+              <text x="272" y="29" fill="#991B1B" font-family="Inter, sans-serif" font-weight="800" font-size="13" text-anchor="middle">? i</text>
+            </g>
+
+            <!-- Clickable Pillar 2 -->
+            <g class="prism-beam cursor-pointer" data-beam="1" transform="translate(555, 102)">
+              <rect x="0" y="0" width="245" height="48" rx="24" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5" filter="url(#softShadow)" />
+              <text x="122" y="29" fill="#1E242B" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">2. Decision Support</text>
+              <circle cx="272" cy="24" r="18" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8" />
+              <path d="M272 34 V18 M272 24 L264 17 M272 24 L280 17" stroke="#B91C1C" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- Clickable Pillar 3 -->
+            <g class="prism-beam cursor-pointer" data-beam="2" transform="translate(555, 180)">
+              <rect x="0" y="0" width="245" height="48" rx="24" fill="#FEF2F2" stroke="#B91C1C" stroke-width="3.5" filter="url(#softShadow)" />
+              <text x="122" y="29" fill="#991B1B" font-family="Inter, sans-serif" font-weight="800" font-size="15" text-anchor="middle">3. Emotional Care</text>
+              <circle cx="272" cy="24" r="18" fill="#B91C1C" />
+              <path d="M272 31 C264 25 263 18 268 16 C270 15 272 17 272 18 C272 17 274 15 276 16 C281 18 280 25 272 31 Z" fill="#FFFFFF" />
+            </g>
+
+            <!-- Clickable Pillar 4 -->
+            <g class="prism-beam cursor-pointer" data-beam="3" transform="translate(555, 258)">
+              <rect x="0" y="0" width="245" height="48" rx="24" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.5" filter="url(#softShadow)" />
+              <text x="122" y="29" fill="#1E242B" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">4. Informed Consent</text>
+              <circle cx="272" cy="24" r="18" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8" />
+              <rect x="265" y="15" width="14" height="18" rx="2" fill="none" stroke="#991B1B" stroke-width="1.8" />
+            </g>
+
+            <!-- Clickable Pillar 5 -->
+            <g class="prism-beam cursor-pointer" data-beam="4" transform="translate(555, 336)">
+              <rect x="0" y="0" width="245" height="48" rx="24" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="2.5" filter="url(#softShadow)" />
+              <text x="122" y="29" fill="#1E242B" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">5. Secondary Egg Use</text>
+              <circle cx="272" cy="24" r="18" fill="#FEF2F2" stroke="#7F1D1D" stroke-width="1.8" />
+              <ellipse cx="267" cy="24" rx="5" ry="7" fill="#7F1D1D" />
+              <ellipse cx="278" cy="25" rx="3.5" ry="5" fill="#991B1B" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right Clinical Detail Panel for Active Prism Beam -->
+        <div class="lg:col-span-4 clinical-card rounded-2xl p-5 border-t-4 border-t-crimson bg-crimson-soft/30 space-y-3 anim-item delay-3">
+          <div class="flex items-center justify-between">
+            <span id="prismPillarNum" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-crimson text-white">Pillar 3 of 5</span>
+            <span class="text-xs text-slateClinical">Moaya M et al. 2025</span>
+          </div>
+          <h3 id="prismPillarTitle" class="text-xl font-bold text-charcoal">Emotional Care</h3>
+          <p id="prismPillarDesc" class="text-sm text-charcoal leading-relaxed">
+            Provide structured psychosocial support during stimulation, retrieval, and post-cycle waiting. Validate "peace of mind" as a legitimate benefit while screening for anxiety or decision regret.
+          </p>
+          <div class="pt-2 border-t border-crimson-blush">
+            <div class="text-[11px] font-bold uppercase text-crimson mb-1">Key Counselling Action</div>
+            <p id="prismPillarAction" class="text-xs text-slateClinical font-medium">
+              Offer dedicated fertility counsellor access and normalize emotional ambivalence throughout treatment.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2 flex justify-between items-center text-xs text-slateClinical">
+        <span>Moaya M et al. <em>Int J Womens Health</em>. 2025;17:3361–74.</span>
+        <span class="font-semibold text-crimson">Slide 20</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 21: UTILISATION RATES AND RETURN BEHAVIOUR ==================== -->
+    <section class="slide" data-title="Utilisation Rates and Return Behaviour">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Longitudinal Follow-Up</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Utilisation Rates and Return Behaviour</h2>
+      </header>
+
+      <div class="my-auto space-y-5 py-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-crimson text-white p-5 shadow-sm anim-item delay-1">
+            <div class="text-3xl sm:text-4xl font-extrabold">7–16%</div>
+            <div class="text-sm font-medium text-crimson-blush mt-2">Range of reported return rates</div>
+          </div>
+
+          <div class="rounded-2xl bg-crimson-deep text-white p-5 shadow-sm anim-item delay-2">
+            <div class="text-3xl sm:text-4xl font-extrabold">11.1%</div>
+            <div class="text-sm font-medium text-crimson-blush mt-2">Meta-analysis pooled return rate</div>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-t-4 border-t-emerald-600 anim-item delay-3">
+            <div class="text-lg font-extrabold text-emerald-700">Younger</div>
+            <p class="text-sm text-charcoal mt-1.5 leading-relaxed">Less likely to return but higher LB if used</p>
+          </div>
+
+          <div class="clinical-card rounded-2xl p-5 border-t-4 border-t-crimson-bright anim-item delay-4">
+            <div class="text-lg font-extrabold text-crimson-bright">Older</div>
+            <p class="text-sm text-charcoal mt-1.5 leading-relaxed">More likely to return sooner; lower success</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-crimson-soft border border-crimson-border p-5 sm:p-6 anim-item delay-5">
+          <div class="text-xs font-bold uppercase tracking-widest text-crimson mb-1.5">Clinical Implication</div>
+          <p class="text-sm sm:text-base text-charcoal leading-relaxed">
+            Women with poorer ovarian reserve (fewer oocytes banked) appear more likely to return. Outcomes data may therefore be skewed toward lower-reserve patients. Large longitudinal studies are still needed. <strong>Non-use does not equate to treatment failure from the patient perspective.</strong>
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Hirsch A et al. <em>Hum Reprod Update</em>. 2024.</span>
+        <span class="font-semibold text-crimson">Slide 21</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 22: COMMON MISCONCEPTIONS (3D FLIP-CARD MYTH BUSTERS) ==================== -->
+    <section class="slide" data-title="Common Misconceptions (3D Flip Cards)">
+      <header class="border-b border-crimson-blush pb-3 flex flex-wrap items-center justify-between gap-2 anim-item delay-1">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson">Interactive Myth Busters</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Common Misconceptions to Address</h2>
+        </div>
+        <button type="button" id="flipAllBtn" class="px-3.5 py-1.5 rounded-full bg-crimson text-white text-xs font-bold hover:bg-crimson-deep transition cursor-pointer">
+          Flip All Cards
+        </button>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-4 py-3">
+        <!-- Flip Card 1 -->
+        <div class="flip-scene anim-item delay-2">
+          <div class="flip-card">
+            <div class="flip-face bg-white border-2 border-crimson-border shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-crimson-soft text-crimson text-xs font-extrabold uppercase">Myth #1</span>
+                <span class="text-[11px] font-semibold text-crimson">Click to Reveal Evidence ↻</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-charcoal my-2">“Egg freezing guarantees a baby later”</h3>
+              <div class="text-xs text-slateClinical">Common patient assumption regarding cryopreservation</div>
+            </div>
+            <div class="flip-face flip-back bg-gradient-to-br from-crimson-deep to-crimson text-white shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 text-white text-xs font-extrabold uppercase">Clinical Evidence</span>
+                <span class="text-[11px] text-crimson-blush">Click to Flip Back ↺</span>
+              </div>
+              <p class="text-sm sm:text-base font-medium leading-relaxed my-2">
+                It preserves potential; cumulative live-birth probability depends on age and oocyte number and is never 100%.
+              </p>
+              <div class="text-[11px] text-crimson-blush">Klipstein S et al. Arch Gynecol Obstet. 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flip Card 2 -->
+        <div class="flip-scene anim-item delay-3">
+          <div class="flip-card">
+            <div class="flip-face bg-white border-2 border-crimson-border shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-crimson-soft text-crimson text-xs font-extrabold uppercase">Myth #2</span>
+                <span class="text-[11px] font-semibold text-crimson">Click to Reveal Evidence ↻</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-charcoal my-2">“AMH tells me how fertile I am right now”</h3>
+              <div class="text-xs text-slateClinical">Misinterpretation of direct-to-consumer hormone panels</div>
+            </div>
+            <div class="flip-face flip-back bg-gradient-to-br from-crimson-deep to-crimson text-white shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 text-white text-xs font-extrabold uppercase">Clinical Evidence</span>
+                <span class="text-[11px] text-crimson-blush">Click to Flip Back ↺</span>
+              </div>
+              <p class="text-sm sm:text-base font-medium leading-relaxed my-2">
+                AMH estimates ovarian reserve/yield, not current fecundability or oocyte quality.
+              </p>
+              <div class="text-[11px] text-crimson-blush">Klipstein S et al. Arch Gynecol Obstet. 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flip Card 3 -->
+        <div class="flip-scene anim-item delay-4">
+          <div class="flip-card">
+            <div class="flip-face bg-white border-2 border-crimson-border shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-crimson-soft text-crimson text-xs font-extrabold uppercase">Myth #3</span>
+                <span class="text-[11px] font-semibold text-crimson">Click to Reveal Evidence ↻</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-charcoal my-2">“One cycle is usually enough”</h3>
+              <div class="text-xs text-slateClinical">Expectation of single-retrieval sufficiency</div>
+            </div>
+            <div class="flip-face flip-back bg-gradient-to-br from-crimson-deep to-crimson text-white shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 text-white text-xs font-extrabold uppercase">Clinical Evidence</span>
+                <span class="text-[11px] text-crimson-blush">Click to Flip Back ↺</span>
+              </div>
+              <p class="text-sm sm:text-base font-medium leading-relaxed my-2">
+                Many women need two or more cycles to reach a clinically meaningful oocyte bank.
+              </p>
+              <div class="text-[11px] text-crimson-blush">Leung AQ et al. Reprod Biomed Online. 2021</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flip Card 4 -->
+        <div class="flip-scene anim-item delay-5">
+          <div class="flip-card">
+            <div class="flip-face bg-white border-2 border-crimson-border shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-crimson-soft text-crimson text-xs font-extrabold uppercase">Myth #4</span>
+                <span class="text-[11px] font-semibold text-crimson">Click to Reveal Evidence ↻</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-charcoal my-2">“IVF can overcome age”</h3>
+              <div class="text-xs text-slateClinical">Overestimation of assisted reproductive technology</div>
+            </div>
+            <div class="flip-face flip-back bg-gradient-to-br from-crimson-deep to-crimson text-white shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 text-white text-xs font-extrabold uppercase">Clinical Evidence</span>
+                <span class="text-[11px] text-crimson-blush">Click to Flip Back ↺</span>
+              </div>
+              <p class="text-sm sm:text-base font-medium leading-relaxed my-2">
+                Success of both natural conception and IVF declines in parallel with age; ART does not restore youthful oocyte quality.
+              </p>
+              <div class="text-[11px] text-crimson-blush">Fritz R et al. J Assist Reprod Genet. 2018</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Fritz R et al. <em>J Assist Reprod Genet</em>. 2018; Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024.</span>
+        <span class="font-semibold text-crimson">Slide 22</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 23: PRACTICAL COUNSELLING FRAMEWORK ==================== -->
+    <section class="slide" data-title="Practical Counselling Framework">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Consultation Blueprint</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Practical Counselling Framework</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 py-3">
+        <div class="clinical-card rounded-2xl p-5" data-fragment="1">
+          <div class="w-9 h-9 rounded-xl bg-crimson text-white font-bold flex items-center justify-center mb-3">1</div>
+          <h3 class="font-bold text-charcoal text-base">Explore motivation</h3>
+          <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Partner status, career, finances, family size goals, prior experiences</p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-5" data-fragment="2">
+          <div class="w-9 h-9 rounded-xl bg-crimson-deep text-white font-bold flex items-center justify-center mb-3">2</div>
+          <h3 class="font-bold text-charcoal text-base">Assess biology</h3>
+          <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Age, AMH, AFC, medical history — estimate expected yield</p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-5" data-fragment="3">
+          <div class="w-9 h-9 rounded-xl bg-crimson text-white font-bold flex items-center justify-center mb-3">3</div>
+          <h3 class="font-bold text-charcoal text-base">Present numbers</h3>
+          <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Age-specific probability tables; clinic-specific survival/fertilisation data</p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-5" data-fragment="4">
+          <div class="w-9 h-9 rounded-xl bg-crimson-deep text-white font-bold flex items-center justify-center mb-3">4</div>
+          <h3 class="font-bold text-charcoal text-base">Describe the pathway</h3>
+          <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Attrition cascade; possible need for more than 1 cycle; future thaw pathway</p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-5" data-fragment="5">
+          <div class="w-9 h-9 rounded-xl bg-crimson text-white font-bold flex items-center justify-center mb-3">5</div>
+          <h3 class="font-bold text-charcoal text-base">Discuss risks and limits</h3>
+          <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Procedural risks, AMA obstetric risks, no guarantee, storage/disposal</p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-5 border-crimson-border bg-crimson-soft/40" data-fragment="6">
+          <div class="w-9 h-9 rounded-xl bg-crimson-deep text-white font-bold flex items-center justify-center mb-3">6</div>
+          <h3 class="font-bold text-charcoal text-base">Shared decision</h3>
+          <p class="text-sm text-charcoal mt-1.5 leading-relaxed font-medium">Document understanding; offer time; provide written summary and support</p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Reich JA et al. <em>Fertil Steril</em>. 2022; Ethics Committee ASRM. <em>Fertil Steril</em>. 2024.</span>
+        <span class="font-semibold text-crimson">Slide 23</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 24: PRE-FREEZING COUNSELLING CHECKLIST (EXPORTABLE / PRINTABLE) ==================== -->
+    <section class="slide" data-title="Pre-Freezing Counselling Checklist">
+      <header class="border-b border-crimson-blush pb-2.5 flex flex-wrap items-center justify-between gap-2 anim-item delay-1">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson">Interactive Documentation Tool</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-charcoal mt-0.5">Pre-Freezing Counselling Checklist</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="checklistCounter" class="text-xs font-bold px-3 py-1.5 rounded-full bg-crimson-soft text-crimson border border-crimson-border">0 / 10</span>
+          <button type="button" id="toggleAllChecklist" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-gray-300 text-charcoal hover:border-crimson transition cursor-pointer">
+            Select All
+          </button>
+          <button type="button" id="copyChecklistBtn" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-crimson text-white hover:bg-crimson-deep transition cursor-pointer flex items-center gap-1">
+            Copy Summary
+          </button>
+          <button type="button" id="printChecklistBtn" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-charcoal text-white hover:bg-black transition cursor-pointer">
+            Print Checklist
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Checklist Progress Bar -->
+      <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden my-1.5">
+        <div id="checklistProgressFill" class="h-full bg-crimson transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <div class="my-auto py-1 anim-item delay-2">
+        <div id="checklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Age-related fertility decline explained with plain-language graphics</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Expected oocyte yield based on AMH/AFC and age discussed</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Age-specific probability of live birth for proposed oocyte numbers reviewed</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Attrition cascade (oocyte to embryo to pregnancy to live birth) described</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Possibility that one or more stimulation cycles will be needed acknowledged</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Clinic-specific thaw survival, fertilisation and LBR data shared (or stated as limited)</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Procedural risks (OHSS, retrieval complications) and AMA obstetric risks covered</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Downstream costs (thaw, ICSI, PGT, ET, storage) outlined</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Non-utilisation is common and acceptable; disposal options discussed</span>
+          </label>
+
+          <label class="checklist-row checklist-item flex items-start gap-3 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-crimson-border cursor-pointer transition select-none">
+            <input type="checkbox" class="checklist-box mt-0.5 w-4 h-4 accent-[#991B1B] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-charcoal leading-snug">Written summary and opportunity for questions / second visit offered</span>
+          </label>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2 flex justify-between items-center text-xs text-slateClinical">
+        <span>Derived from Klipstein S et al. 2024; Polyakov A et al. 2023; ASRM Ethics 2024.</span>
+        <span class="font-semibold text-crimson">Slide 24</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 25: PROVIDER KNOWLEDGE AND COUNSELLING GAPS ==================== -->
+    <section class="slide" data-title="Provider Knowledge and Counselling Gaps">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Clinician Survey Data</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Provider Knowledge and Counselling Gaps</h2>
+        <p class="text-sm text-slateClinical mt-1">Survey of US obstetrician-gynaecologists (Fritz et al.) highlights opportunities for improvement</p>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-4 py-3">
+        <div class="clinical-card rounded-2xl p-4 anim-item delay-1">
+          <div class="flex justify-between items-baseline mb-1.5">
+            <span class="text-2xl font-extrabold text-crimson">82.8%</span>
+            <span class="text-xs font-semibold text-crimson bg-crimson-soft px-2 py-0.5 rounded">Consensus</span>
+          </div>
+          <p class="text-sm font-medium text-charcoal mb-2.5">Agree RA conversations should occur with women delaying childbearing</p>
+          <div class="h-2.5 bg-crimson-soft rounded-full overflow-hidden">
+            <div class="h-full bg-crimson bar-fill" style="--target-width: 82.8%;"></div>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-4 anim-item delay-2">
+          <div class="flex justify-between items-baseline mb-1.5">
+            <span class="text-2xl font-extrabold text-crimson-bright">27.6%</span>
+            <span class="text-xs font-semibold text-crimson-bright bg-crimson-soft px-2 py-0.5 rounded">Missed Window</span>
+          </div>
+          <p class="text-sm font-medium text-charcoal mb-2.5">Frequently counsel women aged 18–34 on reproductive aging</p>
+          <div class="h-2.5 bg-crimson-soft rounded-full overflow-hidden">
+            <div class="h-full bg-crimson-bright bar-fill" style="--target-width: 27.6%;"></div>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-4 anim-item delay-3">
+          <div class="flex justify-between items-baseline mb-1.5">
+            <span class="text-2xl font-extrabold text-crimson-deep">75.8%</span>
+            <span class="text-xs font-semibold text-crimson-deep bg-crimson-soft px-2 py-0.5 rounded">Older Cohort</span>
+          </div>
+          <p class="text-sm font-medium text-charcoal mb-2.5">Frequently counsel women aged 35–44 on reproductive aging</p>
+          <div class="h-2.5 bg-crimson-soft rounded-full overflow-hidden">
+            <div class="h-full bg-crimson-deep bar-fill" style="--target-width: 75.8%;"></div>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-4 anim-item delay-4">
+          <div class="flex justify-between items-baseline mb-1.5">
+            <span class="text-2xl font-extrabold text-crimson">41–60%</span>
+            <span class="text-xs font-semibold text-slateClinical bg-gray-100 px-2 py-0.5 rounded">Knowledge Barrier</span>
+          </div>
+          <p class="text-sm font-medium text-charcoal mb-2.5">Cite limited knowledge as a barrier to counselling on RA / EFP</p>
+          <div class="h-2.5 bg-crimson-soft rounded-full overflow-hidden">
+            <div class="h-full bg-crimson bar-fill" style="--target-width: 55%;"></div>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-4 anim-item delay-5">
+          <div class="flex justify-between items-baseline mb-1.5">
+            <span class="text-2xl font-extrabold text-crimson-deep">75%</span>
+            <span class="text-xs font-semibold text-slateClinical bg-gray-100 px-2 py-0.5 rounded">System Barrier</span>
+          </div>
+          <p class="text-sm font-medium text-charcoal mb-2.5">Cite limited time as a major barrier</p>
+          <div class="h-2.5 bg-crimson-soft rounded-full overflow-hidden">
+            <div class="h-full bg-crimson-deep bar-fill" style="--target-width: 75%;"></div>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-4 anim-item delay-6">
+          <div class="flex justify-between items-baseline mb-1.5">
+            <span class="text-2xl font-extrabold text-crimson-bright">58%</span>
+            <span class="text-xs font-semibold text-crimson bg-crimson-soft px-2 py-0.5 rounded">Patient Demand</span>
+          </div>
+          <p class="text-sm font-medium text-charcoal mb-2.5">Have been asked about elective fertility preservation by patients</p>
+          <div class="h-2.5 bg-crimson-soft rounded-full overflow-hidden">
+            <div class="h-full bg-crimson-bright bar-fill" style="--target-width: 58%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Fritz R et al. <em>J Assist Reprod Genet</em>. 2018;35:1613–21.</span>
+        <span class="font-semibold text-crimson">Slide 25</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 26: SHARED DECISION-MAKING IN PRACTICE ==================== -->
+    <section class="slide" data-title="Shared Decision-Making in Practice">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Patient Autonomy</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Shared Decision-Making in Practice</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5 py-3">
+        <div class="clinical-card rounded-2xl p-6 border-l-4 border-l-crimson" data-fragment="1">
+          <div class="text-xs font-bold uppercase tracking-wider text-crimson">Principle 01</div>
+          <h3 class="text-lg font-bold text-charcoal mt-1">1. Patient values first</h3>
+          <p class="text-sm text-slateClinical mt-2 leading-relaxed">Clarify desired family size, timeline, and what success means to her (peace of mind vs live birth).</p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 border-l-4 border-l-crimson-deep" data-fragment="2">
+          <div class="text-xs font-bold uppercase tracking-wider text-crimson-deep">Principle 02</div>
+          <h3 class="text-lg font-bold text-charcoal mt-1">2. Evidence, not persuasion</h3>
+          <p class="text-sm text-slateClinical mt-2 leading-relaxed">Present model and observed data side-by-side; acknowledge uncertainty and clinic-specific gaps.</p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 border-l-4 border-l-crimson" data-fragment="3">
+          <div class="text-xs font-bold uppercase tracking-wider text-crimson">Principle 03</div>
+          <h3 class="text-lg font-bold text-charcoal mt-1">3. Time and support</h3>
+          <p class="text-sm text-slateClinical mt-2 leading-relaxed">Offer a second consultation; involve partner if desired; provide written materials and support contacts.</p>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 border-l-4 border-l-crimson-deep" data-fragment="4">
+          <div class="text-xs font-bold uppercase tracking-wider text-crimson-deep">Principle 04</div>
+          <h3 class="text-lg font-bold text-charcoal mt-1">4. Document understanding</h3>
+          <p class="text-sm text-slateClinical mt-2 leading-relaxed">Confirm comprehension of attrition, possible need for multiple cycles, and absence of guarantee.</p>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Reich JA et al. <em>Fertil Steril</em>. 2022; Moaya M et al. <em>Int J Womens Health</em>. 2025.</span>
+        <span class="font-semibold text-crimson">Slide 26</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 27: KEY CLINICAL TAKEAWAYS (1/2) ==================== -->
+    <section class="slide" data-title="Key Clinical Takeaways (1/2)">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Summary &amp; Synthesis</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Key Clinical Takeaways (1/2)</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5 py-3">
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="1">
+          <span class="px-3 py-1.5 rounded-xl bg-crimson text-white font-extrabold text-sm flex-shrink-0">01</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Age is the dominant predictor</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Oocyte quality and euploidy decline with age; quantity (AMH/AFC) modulates expected yield.</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="2">
+          <span class="px-3 py-1.5 rounded-xl bg-crimson-deep text-white font-extrabold text-sm flex-shrink-0">02</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">No guarantee of live birth</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Planned OC expands options but is not an insurance policy. Communicate this clearly.</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="3">
+          <span class="px-3 py-1.5 rounded-xl bg-crimson text-white font-extrabold text-sm flex-shrink-0">03</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Attrition is expected</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Eggs do not equal embryos do not equal babies. Multiple cycles are frequently required.</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="4">
+          <span class="px-3 py-1.5 rounded-xl bg-crimson-deep text-white font-extrabold text-sm flex-shrink-0">04</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Distinguish models from outcomes</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Use predictive tools for counselling but ground discussions in observed series and clinic data.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Klipstein S et al. <em>Arch Gynecol Obstet</em>. 2024; Polyakov A et al. <em>Aust J Gen Pract</em>. 2023.</span>
+        <span class="font-semibold text-crimson">Slide 27</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 28: KEY CLINICAL TAKEAWAYS (2/2) ==================== -->
+    <section class="slide" data-title="Key Clinical Takeaways (2/2)">
+      <header class="border-b border-crimson-blush pb-3 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Summary &amp; Synthesis</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">Key Clinical Takeaways (2/2)</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5 py-3">
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="1">
+          <span class="px-3 py-1.5 rounded-xl bg-crimson text-white font-extrabold text-sm flex-shrink-0">05</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Optimal window is individual</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Biological optimum is younger; cost-effectiveness and utilisation favour mid-30s for many patients.</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="2">
+          <span class="px-3 py-1.5 rounded-xl bg-crimson-deep text-white font-extrabold text-sm flex-shrink-0">06</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Address financial and emotional realities</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Cost and time are major barriers; decision regret is lower with good counselling and support.</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="3">
+          <span class="px-3 py-1.5 rounded-xl bg-crimson text-white font-extrabold text-sm flex-shrink-0">07</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Disclose clinic-specific performance</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Transparency on thaw survival, fertilisation and LBR builds trust and informed consent.</p>
+          </div>
+        </div>
+
+        <div class="clinical-card rounded-2xl p-6 flex items-start gap-4" data-fragment="4">
+          <span class="px-3 py-1.5 rounded-xl bg-crimson-deep text-white font-extrabold text-sm flex-shrink-0">08</span>
+          <div>
+            <h3 class="text-lg font-bold text-charcoal">Document and follow up</h3>
+            <p class="text-sm text-slateClinical mt-1.5 leading-relaxed">Use a structured checklist; offer written summary and opportunity for further questions.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2.5 flex justify-between items-center text-xs text-slateClinical">
+        <span>Ethics Committee ASRM. <em>Fertil Steril</em>. 2024; Fritz R et al. <em>J Assist Reprod Genet</em>. 2018.</span>
+        <span class="font-semibold text-crimson">Slide 28</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 29: SELECTED REFERENCES & CENTRAL CLOSING MESSAGE ==================== -->
+    <section class="slide" data-title="Selected References & Closing Message">
+      <header class="border-b border-crimson-blush pb-2.5 anim-item delay-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson">Literature &amp; Conclusion</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-charcoal">Selected References &amp; Central Message</h2>
+      </header>
+
+      <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center py-2">
+        <div class="lg:col-span-7 clinical-card rounded-2xl p-4 sm:p-5 anim-item delay-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-crimson mb-2.5">Selected References</h3>
+          <ol class="space-y-1.5 text-[11px] sm:text-xs text-slateClinical leading-snug list-decimal list-inside">
+            <li>Klipstein S, Kelly L, Lalwani S. No guarantees: planned oocyte cryopreservation, not quite an insurance policy. <em>Arch Gynecol Obstet</em>. 2024;310:1889–94.</li>
+            <li>Polyakov A, Piskopos J, Rozen G. Elective egg freezing: state of the ART. <em>Aust J Gen Pract</em>. 2023;52:20–4.</li>
+            <li>Ethics Committee of the ASRM. Planned oocyte cryopreservation to preserve future reproductive potential: an Ethics Committee opinion. <em>Fertil Steril</em>. 2024;121:604–12.</li>
+            <li>Cascante SD et al. Fifteen years of autologous oocyte thaw outcomes from a large university-based fertility center. <em>Fertil Steril</em>. 2022;118:158–66.</li>
+            <li>Fritz R et al. Counseling patients on reproductive aging and elective fertility preservation. <em>J Assist Reprod Genet</em>. 2018;35:1613–21.</li>
+            <li>Reich JA et al. Counseling, risks, and ethical considerations of planned oocyte cryopreservation. <em>Fertil Steril</em>. 2022;117:481–4.</li>
+            <li>Han E, Seifer DB. Oocyte cryopreservation for medical and planned indications: a practical guide. <em>J Clin Med</em>. 2023;12:3542.</li>
+            <li>Moaya M et al. Exploring the fertility needs of women before and after oocyte freezing. <em>Int J Womens Health</em>. 2025;17:3361–74.</li>
+          </ol>
+          <p class="text-[11px] text-slateClinical/80 mt-2.5 italic">All citations drawn exclusively from the uploaded source documents.</p>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-crimson-deep via-crimson to-crimson-bright text-white p-6 sm:p-7 shadow-lg flex flex-col justify-between anim-item delay-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-crimson-blush text-xs font-bold uppercase tracking-widest mb-4">Central Message</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold leading-snug">
+              Oocyte freezing preserves reproductive potential — not a guaranteed future pregnancy.
+            </h3>
+            <div class="w-12 h-1 bg-crimson-blush rounded-full my-4"></div>
+            <p class="text-sm text-white/95 leading-relaxed mb-3">
+              Counsel with evidence, transparency, and realistic expectations.
+            </p>
+            <p class="text-sm text-crimson-blush leading-relaxed">
+              Empower patients to make decisions aligned with their values and life circumstances.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/20 flex items-center justify-between">
+            <span class="text-base font-bold tracking-wide">Thank you &nbsp;|&nbsp; Questions welcome</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-gray-200 pt-2 flex justify-between items-center text-xs text-slateClinical">
+        <span>Counselling Before Oocyte Freezing — CME Deck</span>
+        <span class="font-semibold text-crimson">Slide 29</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Floating Presenter & Navigation Toolbar -->
+  <nav class="nav-controls fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-crimson-border/90 shadow-xl px-2.5 py-1.5 rounded-full">
+    <button id="prevBtn" type="button" title="Previous Step / Slide (Left Arrow)" aria-label="Previous"
+      class="p-2 rounded-full text-charcoal hover:bg-crimson-soft hover:text-crimson disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <button id="overviewBtn" type="button" title="Slide Overview Grid (O or G)" aria-label="Open Slide Overview"
+      class="px-2.5 py-1 rounded-full text-xs font-bold text-crimson bg-crimson-soft hover:bg-crimson hover:text-white transition cursor-pointer flex items-center gap-1.5">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      <span id="slideCounter">1 / 29</span>
+    </button>
+
+    <button id="nextBtn" type="button" title="Next Step / Slide (Right Arrow / Space)" aria-label="Next"
+      class="p-2 rounded-full text-charcoal hover:bg-crimson-soft hover:text-crimson disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="h-4 w-px bg-gray-200 mx-0.5"></div>
+
+    <!-- Step-by-Step Fragment Toggle -->
+    <button id="fragmentToggleBtn" type="button" title="Toggle Step-by-Step Bullet Reveals" aria-label="Toggle Fragment Stepping"
+      class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-crimson text-white transition cursor-pointer">
+      Steps: ON
+    </button>
+
+    <!-- Laser Pointer Toggle (L) -->
+    <button id="laserToggleBtn" type="button" title="Toggle Crimson Laser Pointer (L)" aria-label="Toggle Laser Pointer"
+      class="p-2 rounded-full text-slateClinical hover:bg-crimson-soft hover:text-crimson transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3m-3.6-6.4l-2.1 2.1M7.7 16.3l-2.1 2.1m12.8 0l-2.1-2.1M7.7 7.7L5.6 5.6"/></svg>
+    </button>
+
+    <!-- Spotlight Toggle (S) -->
+    <button id="spotlightToggleBtn" type="button" title="Toggle Focus Spotlight (S)" aria-label="Toggle Spotlight"
+      class="p-2 rounded-full text-slateClinical hover:bg-crimson-soft hover:text-crimson transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+    </button>
+
+    <!-- Presenter Notes & Timer Toggle (N) -->
+    <button id="notesToggleBtn" type="button" title="Toggle Presenter Notes & CME Timer (N)" aria-label="Toggle Presenter Notes"
+      class="p-2 rounded-full text-slateClinical hover:bg-crimson-soft hover:text-crimson transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+    </button>
+
+    <!-- Fullscreen Toggle (F) -->
+    <button id="fullscreenBtn" type="button" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen"
+      class="p-2 rounded-full text-slateClinical hover:bg-crimson-soft hover:text-crimson transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+    </button>
+  </nav>
+
+  <!-- Collapsible Presenter Notes & CME Timer Drawer -->
+  <aside id="notesDrawer" aria-label="Presenter Notes and CME Timer">
+    <div class="p-4 bg-crimson-deep text-white flex items-center justify-between">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-crimson-blush">Presenter Console</div>
+        <h3 class="text-sm font-bold">Speaker Notes &amp; CME Timer</h3>
+      </div>
+      <button id="closeNotesBtn" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer" aria-label="Close Notes">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- 30-Minute CME Pacing Clock -->
+    <div class="p-4 bg-crimson-soft border-b border-crimson-border">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold uppercase text-crimson-deep">30-Min CME Pacing</span>
+        <span id="timerStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-slateClinical border border-gray-200">Paused</span>
+      </div>
+      <div class="flex items-baseline justify-between">
+        <div>
+          <div class="text-[10px] text-slateClinical">Remaining</div>
+          <div id="cmeCountdown" class="text-2xl font-extrabold text-crimson font-mono">30:00</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[10px] text-slateClinical">Elapsed</div>
+          <div id="cmeElapsed" class="text-sm font-bold text-charcoal font-mono">00:00</div>
+        </div>
+      </div>
+      <div class="flex gap-2 mt-3">
+        <button id="timerStartPauseBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-crimson text-white text-xs font-bold hover:bg-crimson-deep transition cursor-pointer">Start</button>
+        <button id="timerResetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-gray-300 text-charcoal text-xs font-semibold hover:border-crimson transition cursor-pointer">Reset</button>
+      </div>
+    </div>
+
+    <!-- Speaker Notes Content -->
+    <div class="p-4 flex-1 overflow-y-auto space-y-3">
+      <div class="text-xs font-bold uppercase tracking-wider text-crimson" id="notesSlideLabel">Slide 1 Notes</div>
+      <p id="notesBodyText" class="text-sm text-charcoal leading-relaxed">
+        Welcome participants. Frame planned oocyte cryopreservation (OC) around setting realistic, evidence-based expectations rather than offering false certainty.
+      </p>
+    </div>
+
+    <!-- Next Slide Preview -->
+    <div class="p-3.5 bg-gray-50 border-t border-gray-200">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-slateClinical">Up Next</div>
+      <div id="nextSlidePreviewTitle" class="text-xs font-bold text-charcoal mt-0.5 truncate">Slide 2: Changing Reproductive Trends</div>
+    </div>
+  </aside>
+
+  <!-- Slide Overview Grid Modal -->
+  <div id="overviewModal" class="overview-modal fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Slide Overview">
+    <div class="bg-white w-full max-w-6xl max-h-[88vh] rounded-3xl shadow-2xl border border-crimson-border flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between bg-crimson-soft/50">
+        <div>
+          <h2 class="text-lg font-bold text-charcoal">Slide Overview (29 Slides)</h2>
+          <p class="text-xs text-slateClinical">Click any slide to jump directly • Press <kbd class="px-1.5 py-0.5 bg-white border rounded text-charcoal">Esc</kbd>, <kbd class="px-1.5 py-0.5 bg-white border rounded text-charcoal">O</kbd>, or <kbd class="px-1.5 py-0.5 bg-white border rounded text-charcoal">G</kbd> to close</p>
+        </div>
+        <button id="closeOverviewBtn" type="button" class="p-2 rounded-full bg-white text-charcoal hover:bg-crimson hover:text-white border border-gray-200 transition cursor-pointer" aria-label="Close Overview">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="overviewGrid" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+      let fragmentModeEnabled = true;
+
+      // Tailored Clinical Speaker Notes for All 29 Slides
+      const speakerNotes = [
+        "Introduce the session theme: moving beyond marketing narratives of egg freezing to structured, transparent clinical counselling.",
+        "Highlight that delayed childbearing is predominantly driven by partnership and socioeconomic circumstances (88% citing lack of partner), not career ambition alone.",
+        "Note the +880% surge following ASRM lifting the experimental label in 2012, accelerated by employer benefits and post-pandemic shifts.",
+        "Anchor the core clinical metaphor: planned OC is NOT an insurance policy—it preserves potential, not a guaranteed baby.",
+        "Walk patients clearly through all 6 clinical stages, emphasizing that future use requires thawing, ICSI, embryo culture, and transfer.",
+        "Review ASRM 2024 Ethics Committee obligations: clinics must share their own freeze-thaw and live-birth data (or explicitly disclose limited clinic data).",
+        "Emphasize comprehensive pre-freezing assessment including FMR1, endometriosis, gonadotoxic history, and realistic downstream costs.",
+        "Use the interactive curve to demonstrate the inflection point around age 35–37 where euploidy declines steeply; click brackets to compare.",
+        "Reinforce the distinction: AMH and AFC estimate oocyte quantity per cycle, whereas chronological age dictates oocyte quality and euploidy.",
+        "Explain the 'egg freezing paradox': freezing <30 gives highest egg quality but lowest return rate; 32–38 optimizes cost-effectiveness and utilisation.",
+        "Demonstrate the Goldman calculator live: show how a 36-year-old with 15 MII eggs has ~78% model probability, whereas at 40 she would need 25+ eggs for 60%.",
+        "Contrast idealized mathematical calculators with observed NYU Cascante series (51% LBR <38y vs 34% at 38–40y vs 0% ≥44y).",
+        "Adjust the starting MII slider to show biological attrition step-by-step: eggs do not equal embryos, and embryos do not equal babies.",
+        "Highlight that duration of vitrification does not impair LBR, and laboratory vitrification/warming proficiency heavily influences live birth.",
+        "Prepare patients up front that 2 or more stimulation cycles are commonly needed to bank 15–25 mature oocytes, especially after age 35.",
+        "Reassure patients that severe OHSS is rare with GnRH agonist triggers, while transparently disclosing the ~0.4% retrieval complication risk.",
+        "Counsel on advanced maternal age obstetric risks and establish clinic upper age limits for thaw and embryo transfer prior to freezing.",
+        "Use the India cost estimator (₹1–2.5L/cycle) to illustrate how multi-cycle stimulation, PGT-A, and multi-year storage compound total outlay.",
+        "Discuss UCSF data: regret is strongly linked to inadequate pre-cycle counselling and low yield, whereas 51% of non-freezers later regretted not proceeding.",
+        "Click each refracted beam of the Fertility Needs Prism to illustrate how holistic care integrates clinical data, consent, and emotional support.",
+        "Note that only ~11.1% of patients return to thaw oocytes; outcomes data may reflect selection bias toward women with lower ovarian reserve.",
+        "Click each myth card during Q&A or patient consults to contrast common misconceptions with peer-reviewed clinical evidence.",
+        "Follow the 6-step consultation blueprint to structure initial and follow-up fertility preservation visits consistently.",
+        "Use this interactive checklist in clinic; check off covered items and click 'Copy Summary' or 'Print Checklist' for the medical record.",
+        "Highlight the gap between OB/GYN consensus (82.8%) and actual counselling rates in women aged 18–34 (27.6%), largely due to time and knowledge barriers.",
+        "Apply shared decision-making: clarify whether the patient's primary goal is peace of mind or maximizing live-birth probability, and offer a second visit.",
+        "Recap Takeaways 01–04: Age drives quality, OC is not a guarantee, attrition is universal, and observed cohort data must balance model estimates.",
+        "Recap Takeaways 05–08: Individualize the optimal window, address financial/emotional realities, disclose clinic-specific metrics, and document thoroughly.",
+        "Conclude with the core message and open the floor for clinical discussion and questions."
+      ];
+
+      // Prevent interactive widgets from accidentally triggering slide clicks
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('input, button, label, .flip-card, .prism-beam, #goldmanTable')) {
+          e.stopPropagation();
+        }
+      }, true);
+
+      // Toast helper
+      const toastBanner = document.getElementById('toastBanner');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastBanner.textContent = msg;
+        toastBanner.classList.remove('opacity-0');
+        toastBanner.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100');
+          toastBanner.classList.add('opacity-0');
+        }, 2400);
+      }
+
+      // Navigation & Fragment Stepping
+      const progressBar = document.getElementById('progressBar');
+      const slideCounter = document.getElementById('slideCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const fragmentToggleBtn = document.getElementById('fragmentToggleBtn');
+
+      function getFragments(slideEl) {
+        return Array.from(slideEl.querySelectorAll('[data-fragment]')).sort(
+          (a, b) => parseInt(a.getAttribute('data-fragment'), 10) - parseInt(b.getAttribute('data-fragment'), 10)
+        );
+      }
+
+      function revealAllFragments(slideEl) {
+        getFragments(slideEl).forEach((el) => el.classList.add('fragment-visible'));
+      }
+
+      function resetFragments(slideEl) {
+        getFragments(slideEl).forEach((el) => el.classList.remove('fragment-visible'));
+      }
+
+      function triggerCounters(slideEl) {
+        slideEl.querySelectorAll('.count-up').forEach((counter) => {
+          const target = parseInt(counter.getAttribute('data-target'), 10);
+          if (isNaN(target)) return;
+          const duration = 700;
+          const startTime = performance.now();
+          function update(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.round(eased * target);
+            if (progress < 1) requestAnimationFrame(update);
+            else counter.textContent = target;
+          }
+          requestAnimationFrame(update);
+        });
+      }
+
+      function updateNotesDrawer() {
+        document.getElementById('notesSlideLabel').textContent = `Slide ${currentIndex + 1} Speaker Notes`;
+        document.getElementById('notesBodyText').textContent = speakerNotes[currentIndex] || '';
+        const nextPreview = document.getElementById('nextSlidePreviewTitle');
+        if (currentIndex < totalSlides - 1) {
+          const nextTitle = slides[currentIndex + 1].getAttribute('data-title') || `Slide ${currentIndex + 2}`;
+          nextPreview.textContent = `Slide ${currentIndex + 2}: ${nextTitle}`;
+        } else {
+          nextPreview.textContent = 'End of Presentation';
+        }
+      }
+
+      function goToSlide(index, revealAllOnEntry = false) {
+        if (index < 0 || index >= totalSlides) return;
+
+        slides.forEach((s, idx) => {
+          s.classList.remove('active', 'prev-exit');
+          if (idx < index) s.classList.add('prev-exit');
+        });
+
+        currentIndex = index;
+        const activeSlide = slides[currentIndex];
+        activeSlide.scrollTop = 0;
+
+        if (!fragmentModeEnabled || revealAllOnEntry) {
+          revealAllFragments(activeSlide);
+        } else {
+          resetFragments(activeSlide);
+        }
+
+        activeSlide.classList.add('active');
+
+        slideCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+        progressBar.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+        prevBtn.disabled = currentIndex === 0 && (!fragmentModeEnabled || getFragments(activeSlide).every((f) => !f.classList.contains('fragment-visible')));
+        nextBtn.disabled = currentIndex === totalSlides - 1 && (!fragmentModeEnabled || getFragments(activeSlide).every((f) => f.classList.contains('fragment-visible')));
+
+        try {
+          history.replaceState(null, '', `#slide-${currentIndex + 1}`);
+        } catch (e) {}
+
+        triggerCounters(activeSlide);
+        updateNotesDrawer();
+        updateOverviewHighlight();
+      }
+
+      function stepForward() {
+        const activeSlide = slides[currentIndex];
+        if (fragmentModeEnabled) {
+          const hidden = getFragments(activeSlide).find((el) => !el.classList.contains('fragment-visible'));
+          if (hidden) {
+            hidden.classList.add('fragment-visible');
+            prevBtn.disabled = false;
+            return;
+          }
+        }
+        if (currentIndex < totalSlides - 1) {
+          goToSlide(currentIndex + 1, false);
+        }
+      }
+
+      function stepBackward() {
+        const activeSlide = slides[currentIndex];
+        if (fragmentModeEnabled) {
+          const visible = getFragments(activeSlide).filter((el) => el.classList.contains('fragment-visible'));
+          if (visible.length > 0) {
+            visible[visible.length - 1].classList.remove('fragment-visible');
+            return;
+          }
+        }
+        if (currentIndex > 0) {
+          goToSlide(currentIndex - 1, true);
+        }
+      }
+
+      fragmentToggleBtn.addEventListener('click', () => {
+        fragmentModeEnabled = !fragmentModeEnabled;
+        document.body.classList.toggle('fragment-mode', fragmentModeEnabled);
+        fragmentToggleBtn.textContent = fragmentModeEnabled ? 'Steps: ON' : 'Steps: OFF';
+        fragmentToggleBtn.classList.toggle('bg-crimson', fragmentModeEnabled);
+        fragmentToggleBtn.classList.toggle('text-white', fragmentModeEnabled);
+        fragmentToggleBtn.classList.toggle('bg-gray-100', !fragmentModeEnabled);
+        fragmentToggleBtn.classList.toggle('text-charcoal', !fragmentModeEnabled);
+        if (!fragmentModeEnabled) {
+          revealAllFragments(slides[currentIndex]);
+        }
+        showToast(fragmentModeEnabled ? 'Step-by-step bullet reveals enabled' : 'All slide bullets shown immediately');
+      });
+
+      // ==================== SLIDE 8: INTERACTIVE AGE CURVE BRACKETS ====================
+      const ageBracketData = [
+        {
+          title: '<30 years: Peak fertility',
+          badge: 'Highest Oocyte Quality',
+          desc: 'Peak natural fecundability and lowest aneuploidy rates. Very low utilisation in elective OC makes freezing <30 cost-ineffective for many women.',
+          x: 145, y: 36
+        },
+        {
+          title: '30–34 years: Gradual decline',
+          badge: 'Still Favourable Window',
+          desc: 'High oocyte competence and strong ovarian response; freezing in early 30s yields high live-birth probabilities with fewer cycles required.',
+          x: 245, y: 49
+        },
+        {
+          title: '35–37 years: Accelerated decline',
+          badge: 'Optimal OC Window',
+          desc: 'Often cited optimal OC window. Inflection point where oocyte euploidy decline steepens; balances biological yield with high likelihood of future utilisation.',
+          x: 338, y: 82
+        },
+        {
+          title: '38–40 years: Steep decline',
+          badge: 'Lower Yield & Euploidy',
+          desc: 'Steep drop in euploid embryo proportion and lower mean oocyte retrieval (15.2 vs 18.4); multiple stimulation cycles are frequently needed.',
+          x: 440, y: 158
+        },
+        {
+          title: '>40 years: Markedly reduced',
+          badge: 'Very Low Success Rates',
+          desc: 'Markedly reduced success (23% first-cycle LBR ≥41y; 0% live births reported ≥44y in Cascante series). Individualised counselling essential.',
+          x: 525, y: 201
+        }
+      ];
+
+      const agePills = Array.from(document.querySelectorAll('.age-pill'));
+      const curveActiveMarker = document.getElementById('curveActiveMarker');
+      agePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const idx = parseInt(pill.getAttribute('data-bracket'), 10);
+          const item = ageBracketData[idx];
+          if (!item) return;
+
+          agePills.forEach((p, i) => {
+            if (i === idx) {
+              p.classList.add('border-2', 'border-crimson', 'bg-crimson', 'text-white');
+              p.classList.remove('border-gray-200', 'bg-white', 'text-charcoal');
+            } else {
+              p.classList.remove('border-2', 'border-crimson', 'bg-crimson', 'text-white');
+              p.classList.add('border-gray-200', 'bg-white', 'text-charcoal');
+            }
+          });
+
+          document.getElementById('bracketTitle').textContent = item.title;
+          document.getElementById('bracketBadge').textContent = item.badge;
+          document.getElementById('bracketDesc').textContent = item.desc;
+          curveActiveMarker.setAttribute('transform', `translate(${item.x}, ${item.y})`);
+        });
+      });
+
+      // ==================== SLIDE 11: LIVE GOLDMAN MODEL CALCULATOR ====================
+      const goldmanAges = [30, 32, 34, 36, 38, 40, 42];
+      const goldmanEggs = [5, 10, 15, 20, 25];
+      const goldmanMatrix = [
+        [64, 87, 95, 98, 99],
+        [55, 80, 91, 96, 98],
+        [47, 72, 85, 92, 96],
+        [40, 64, 78, 87, 92],
+        [26, 44, 59, 69, 77],
+        [17, 31, 42, 52, 60],
+        [10, 19, 28, 35, 42]
+      ];
+
+      const ageSlider = document.getElementById('goldmanAgeSlider');
+      const eggsSlider = document.getElementById('goldmanEggsSlider');
+      const goldmanRing = document.getElementById('goldmanRing');
+      const goldmanTable = document.getElementById('goldmanTable');
+
+      function updateGoldmanCalculator() {
+        const rIdx = parseInt(ageSlider.value, 10);
+        const cIdx = parseInt(eggsSlider.value, 10);
+        const age = goldmanAges[rIdx];
+        const eggs = goldmanEggs[cIdx];
+        const prob = goldmanMatrix[rIdx][cIdx];
+
+        document.getElementById('goldmanAgeVal').textContent = age;
+        document.getElementById('goldmanEggsVal').textContent = eggs;
+        document.getElementById('goldmanAgeLabel').textContent = age;
+        document.getElementById('goldmanEggsLabel').textContent = eggs;
+        document.getElementById('goldmanPctText').textContent = `${prob}%`;
+
+        const circumference = 251.2;
+        const offset = circumference - (prob / 100) * circumference;
+        goldmanRing.style.strokeDashoffset = offset;
+
+        let note = '';
+        if (prob >= 80) {
+          note = `Strong cumulative model projection (${prob}%). Still emphasize that biological attrition occurs at every downstream step.`;
+        } else if (prob >= 55) {
+          note = `Moderate-to-favourable projection (${prob}%). Consider whether a second cycle is advisable to bank additional MII oocytes.`;
+        } else {
+          note = `Guarded projection (${prob}%). Multiple cycles are typically needed, and observed clinical LBR may be lower than model estimates.`;
+        }
+        document.getElementById('goldmanContextNote').textContent = note;
+
+        // Highlight active cell in table
+        goldmanTable.querySelectorAll('tbody tr').forEach((tr, r) => {
+          tr.querySelectorAll('td[data-col]').forEach((td, c) => {
+            if (r === rIdx && c === cIdx) {
+              td.className = 'py-2 px-2 bg-crimson text-white font-extrabold ring-2 ring-crimson-deep scale-105 transition';
+            } else if (r === rIdx || c === cIdx) {
+              td.className = 'py-2 px-2 bg-crimson-soft text-charcoal transition';
+            } else {
+              td.className = 'py-2 px-2 bg-white text-charcoal transition';
+            }
+          });
+        });
+      }
+
+      ageSlider.addEventListener('input', updateGoldmanCalculator);
+      eggsSlider.addEventListener('input', updateGoldmanCalculator);
+      goldmanTable.querySelectorAll('tbody tr').forEach((tr, r) => {
+        tr.querySelectorAll('td[data-col]').forEach((td, c) => {
+          td.classList.add('cursor-pointer');
+          td.addEventListener('click', () => {
+            ageSlider.value = r;
+            eggsSlider.value = c;
+            updateGoldmanCalculator();
+          });
+        });
+      });
+      updateGoldmanCalculator();
+
+      // ==================== SLIDE 13: INTERACTIVE ATTRITION FUNNEL SIMULATOR ====================
+      const attritionRates = {
+        u35:   { thaw: 0.94, fert: 0.78, blast: 0.55, euploid: 0.65, lb: 0.60 },
+        '35_37': { thaw: 0.90, fert: 0.75, blast: 0.50, euploid: 0.55, lb: 0.58 },
+        '38_40': { thaw: 0.87, fert: 0.72, blast: 0.44, euploid: 0.38, lb: 0.54 },
+        o41:   { thaw: 0.84, fert: 0.68, blast: 0.36, euploid: 0.22, lb: 0.48 }
+      };
+      let currentAttrAge = '35_37';
+      const attritionSlider = document.getElementById('attritionEggsSlider');
+
+      function updateAttritionFunnel() {
+        const startEggs = parseInt(attritionSlider.value, 10);
+        document.getElementById('attritionEggsVal').textContent = startEggs;
+
+        const r = attritionRates[currentAttrAge];
+        const s1 = startEggs;
+        const s2 = s1 * r.thaw;
+        const s3 = s2 * r.fert;
+        const s4 = s3 * r.blast;
+        const s5 = s4 * r.euploid;
+        const s6 = s5 * r.lb;
+
+        const stages = [
+          { val: s1, suffix: '' },
+          { val: s2, suffix: '' },
+          { val: s3, suffix: '' },
+          { val: s4, suffix: '' },
+          { val: s5, suffix: '' },
+          { val: s6, suffix: ' LB' }
+        ];
+
+        stages.forEach((st, idx) => {
+          const n = idx + 1;
+          const pct = Math.max(3, Math.round((st.val / s1) * 100));
+          document.getElementById(`barStage${n}`).style.width = `${pct}%`;
+          document.getElementById(`valStage${n}`).textContent = (idx === 0 ? st.val.toFixed(0) : `~${st.val.toFixed(1)}`) + st.suffix;
+        });
+      }
+
+      attritionSlider.addEventListener('input', updateAttritionFunnel);
+      document.querySelectorAll('.attr-age-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentAttrAge = btn.getAttribute('data-age');
+          document.querySelectorAll('.attr-age-btn').forEach((b) => {
+            if (b === btn) {
+              b.classList.add('border-2', 'border-crimson', 'bg-crimson', 'text-white');
+              b.classList.remove('border-gray-200', 'bg-white', 'text-charcoal');
+            } else {
+              b.classList.remove('border-2', 'border-crimson', 'bg-crimson', 'text-white');
+              b.classList.add('border-gray-200', 'bg-white', 'text-charcoal');
+            }
+          });
+          updateAttritionFunnel();
+        });
+      });
+      updateAttritionFunnel();
+
+      // ==================== SLIDE 18: INDIA COST & CYCLE ESTIMATOR ====================
+      let costCycles = 1;
+      let includePgt = false;
+      const costYearsSlider = document.getElementById('costYearsSlider');
+
+      function updateCostEstimator() {
+        const years = parseInt(costYearsSlider.value, 10);
+        document.getElementById('costYearsVal').textContent = years;
+
+        // Base ₹1.0 to ₹2.5 Lakh per cycle
+        const cycleMin = costCycles * 1.0;
+        const cycleMax = costCycles * 2.5;
+
+        // Downstream Thaw + ICSI + Culture + ET (~₹0.65L - ₹1.20L) + optional PGT-A (~₹0.45L - ₹0.90L)
+        const downMin = 0.65 + (includePgt ? 0.45 : 0);
+        const downMax = 1.20 + (includePgt ? 0.90 : 0);
+
+        // Storage (~₹0.10L - ₹0.20L per year)
+        const storMin = years * 0.10;
+        const storMax = years * 0.20;
+
+        const totMin = (cycleMin + downMin + storMin).toFixed(2);
+        const totMax = (cycleMax + downMax + storMax).toFixed(2);
+
+        document.getElementById('costTotalRange').textContent = `₹${totMin} – ₹${totMax} Lakh`;
+        document.getElementById('costCyclesSub').textContent = `₹${cycleMin.toFixed(1)} – ₹${cycleMax.toFixed(1)}L`;
+        document.getElementById('costDownstreamSub').textContent = `₹${downMin.toFixed(2)} – ₹${downMax.toFixed(2)}L`;
+        document.getElementById('costStorageSub').textContent = `₹${storMin.toFixed(1)} – ₹${storMax.toFixed(1)}L`;
+      }
+
+      document.querySelectorAll('.cost-cycle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          costCycles = parseInt(btn.getAttribute('data-cycles'), 10);
+          document.querySelectorAll('.cost-cycle-btn').forEach((b) => {
+            if (b === btn) {
+              b.classList.add('border-2', 'border-crimson', 'bg-crimson', 'text-white');
+              b.classList.remove('border-gray-200', 'bg-white', 'text-charcoal');
+            } else {
+              b.classList.remove('border-2', 'border-crimson', 'bg-crimson', 'text-white');
+              b.classList.add('border-gray-200', 'bg-white', 'text-charcoal');
+            }
+          });
+          updateCostEstimator();
+        });
+      });
+
+      document.querySelectorAll('.cost-pgt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          includePgt = btn.getAttribute('data-pgt') === 'yes';
+          document.querySelectorAll('.cost-pgt-btn').forEach((b) => {
+            if (b === btn) {
+              b.classList.add('border-2', 'border-crimson', 'bg-crimson', 'text-white');
+              b.classList.remove('border-gray-200', 'bg-white', 'text-charcoal');
+            } else {
+              b.classList.remove('border-2', 'border-crimson', 'bg-crimson', 'text-white');
+              b.classList.add('border-gray-200', 'bg-white', 'text-charcoal');
+            }
+          });
+          updateCostEstimator();
+        });
+      });
+
+      costYearsSlider.addEventListener('input', updateCostEstimator);
+      updateCostEstimator();
+
+      // ==================== SLIDE 20: INTERACTIVE SVG FERTILITY NEEDS PRISM ====================
+      const prismPillars = [
+        {
+          num: 'Pillar 1 of 5',
+          title: 'Counseling & Info',
+          desc: 'Deliver clear, evidence-based education on age-related fertility decline, ovarian reserve testing (AMH/AFC), and realistic live-birth probabilities.',
+          action: 'Use plain-language visual aids and avoid false reassurance from isolated AMH values.'
+        },
+        {
+          num: 'Pillar 2 of 5',
+          title: 'Decision Support',
+          desc: 'Align medical options with the patient’s personal timeline, desired family size, financial capacity, and potential need for multiple stimulation cycles.',
+          action: 'Compare predictive models with observed clinical outcomes side-by-side.'
+        },
+        {
+          num: 'Pillar 3 of 5',
+          title: 'Emotional Care',
+          desc: 'Provide structured psychosocial support during stimulation, retrieval, and post-cycle waiting. Validate "peace of mind" as a legitimate benefit while screening for anxiety or decision regret.',
+          action: 'Offer dedicated fertility counsellor access and normalize emotional ambivalence throughout treatment.'
+        },
+        {
+          num: 'Pillar 4 of 5',
+          title: 'Informed Consent',
+          desc: 'Fulfill ASRM ethical disclosure duties by transparently sharing clinic-specific freeze-thaw survival and LBR metrics, procedural risks, and AMA pregnancy risks.',
+          action: 'Ensure written documentation of biological attrition and absence of a live-birth guarantee.'
+        },
+        {
+          num: 'Pillar 5 of 5',
+          title: 'Secondary Egg Use',
+          desc: 'Address long-term stewardship upfront: annual storage fees, upper age limits for thaw/transfer, and disposition choices (donation, research, or discard) if unused.',
+          action: 'Normalize that ~85–90% of patients may never thaw their banked oocytes.'
+        }
+      ];
+
+      document.querySelectorAll('.prism-beam').forEach((beam) => {
+        beam.addEventListener('click', () => {
+          const idx = parseInt(beam.getAttribute('data-beam'), 10);
+          const data = prismPillars[idx];
+          if (!data) return;
+
+          document.querySelectorAll('.prism-ray').forEach((ray, rIdx) => {
+            ray.setAttribute('opacity', rIdx === idx ? '0.98' : '0.32');
+          });
+
+          document.getElementById('prismPillarNum').textContent = data.num;
+          document.getElementById('prismPillarTitle').textContent = data.title;
+          document.getElementById('prismPillarDesc').textContent = data.desc;
+          document.getElementById('prismPillarAction').textContent = data.action;
+        });
+      });
+
+      // ==================== SLIDE 22: 3D FLIP-CARD MYTH BUSTERS ====================
+      const flipCards = Array.from(document.querySelectorAll('.flip-card'));
+      const flipAllBtn = document.getElementById('flipAllBtn');
+
+      flipCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('flipped');
+        });
+      });
+
+      flipAllBtn.addEventListener('click', () => {
+        const anyUnflipped = flipCards.some((c) => !c.classList.contains('flipped'));
+        flipCards.forEach((c) => c.classList.toggle('flipped', anyUnflipped));
+        flipAllBtn.textContent = anyUnflipped ? 'Reset All Cards' : 'Flip All Cards';
+      });
+
+      // ==================== SLIDE 24: EXPORTABLE / PRINTABLE CHECKLIST ====================
+      const checklistBoxes = Array.from(document.querySelectorAll('.checklist-box'));
+      const checklistCounter = document.getElementById('checklistCounter');
+      const checklistProgressFill = document.getElementById('checklistProgressFill');
+      const toggleAllChecklist = document.getElementById('toggleAllChecklist');
+      const copyChecklistBtn = document.getElementById('copyChecklistBtn');
+      const printChecklistBtn = document.getElementById('printChecklistBtn');
+
+      function updateChecklistUI() {
+        const checkedCount = checklistBoxes.filter((cb) => cb.checked).length;
+        checklistCounter.textContent = `${checkedCount} / ${checklistBoxes.length}`;
+        checklistProgressFill.style.width = `${(checkedCount / checklistBoxes.length) * 100}%`;
+        toggleAllChecklist.textContent = checkedCount === checklistBoxes.length ? 'Reset All' : 'Select All';
+
+        checklistBoxes.forEach((cb) => {
+          const row = cb.closest('.checklist-row');
+          if (cb.checked) {
+            row.classList.add('bg-crimson-soft/70', 'border-crimson-border');
+            row.classList.remove('bg-white', 'border-gray-200');
+          } else {
+            row.classList.remove('bg-crimson-soft/70', 'border-crimson-border');
+            row.classList.add('bg-white', 'border-gray-200');
+          }
+        });
+      }
+
+      checklistBoxes.forEach((cb) => cb.addEventListener('change', updateChecklistUI));
+      toggleAllChecklist.addEventListener('click', () => {
+        const allChecked = checklistBoxes.every((cb) => cb.checked);
+        checklistBoxes.forEach((cb) => (cb.checked = !allChecked));
+        updateChecklistUI();
+      });
+
+      copyChecklistBtn.addEventListener('click', () => {
+        const lines = ['PRE-FREEZING OOCYTE CRYOPRESERVATION COUNSELLING RECORD', '------------------------------------------------------------'];
+        checklistBoxes.forEach((cb, i) => {
+          const labelText = cb.parentElement.querySelector('span').textContent.trim();
+          lines.push(`${cb.checked ? '[X]' : '[ ]'} ${i + 1}. ${labelText}`);
+        });
+        const checkedCount = checklistBoxes.filter((cb) => cb.checked).length;
+        lines.push(`\nCompletion: ${checkedCount}/${checklistBoxes.length} counselling elements documented.`);
+
+        const textarea = document.createElement('textarea');
+        textarea.value = lines.join('\n');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Checklist summary copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy summary.');
+        }
+        document.body.removeChild(textarea);
+      });
+
+      printChecklistBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      // ==================== LASER POINTER & SPOTLIGHT MODE ====================
+      const laserToggleBtn = document.getElementById('laserToggleBtn');
+      const spotlightToggleBtn = document.getElementById('spotlightToggleBtn');
+      const laserDot = document.getElementById('laserDot');
+      const spotlightOverlay = document.getElementById('spotlightOverlay');
+      let laserActive = false;
+      let spotlightActive = false;
+      let lastTrailTime = 0;
+
+      function toggleLaser() {
+        laserActive = !laserActive;
+        document.body.classList.toggle('laser-active', laserActive);
+        laserToggleBtn.classList.toggle('bg-crimson', laserActive);
+        laserToggleBtn.classList.toggle('text-white', laserActive);
+        laserToggleBtn.classList.toggle('text-slateClinical', !laserActive);
+        showToast(laserActive ? 'Crimson Laser Pointer ON (Press L to exit)' : 'Laser Pointer OFF');
+      }
+
+      function toggleSpotlight() {
+        spotlightActive = !spotlightActive;
+        document.body.classList.toggle('spotlight-active', spotlightActive);
+        spotlightToggleBtn.classList.toggle('bg-crimson', spotlightActive);
+        spotlightToggleBtn.classList.toggle('text-white', spotlightActive);
+        spotlightToggleBtn.classList.toggle('text-slateClinical', !spotlightActive);
+        showToast(spotlightActive ? 'Focus Spotlight ON (Press S to exit)' : 'Focus Spotlight OFF');
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        if (laserActive) {
+          laserDot.style.left = `${e.clientX}px`;
+          laserDot.style.top = `${e.clientY}px`;
+          const now = performance.now();
+          if (now - lastTrailTime > 24) {
+            lastTrailTime = now;
+            const trail = document.createElement('div');
+            trail.className = 'laser-trail';
+            trail.style.left = `${e.clientX}px`;
+            trail.style.top = `${e.clientY}px`;
+            document.body.appendChild(trail);
+            requestAnimationFrame(() => {
+              trail.style.opacity = '0';
+              trail.style.transform = 'translate(-50%, -50%) scale(0.3)';
+            });
+            setTimeout(() => trail.remove(), 350);
+          }
+        }
+        if (spotlightActive) {
+          spotlightOverlay.style.setProperty('--spot-x', `${e.clientX}px`);
+          spotlightOverlay.style.setProperty('--spot-y', `${e.clientY}px`);
+        }
+      });
+
+      laserToggleBtn.addEventListener('click', toggleLaser);
+      spotlightToggleBtn.addEventListener('click', toggleSpotlight);
+
+      // ==================== PRESENTER NOTES & 30-MIN CME TIMER ====================
+      const notesToggleBtn = document.getElementById('notesToggleBtn');
+      const closeNotesBtn = document.getElementById('closeNotesBtn');
+      let notesOpen = false;
+
+      function toggleNotesDrawer() {
+        notesOpen = !notesOpen;
+        document.body.classList.toggle('notes-open', notesOpen);
+        notesToggleBtn.classList.toggle('bg-crimson', notesOpen);
+        notesToggleBtn.classList.toggle('text-white', notesOpen);
+        notesToggleBtn.classList.toggle('text-slateClinical', !notesOpen);
+      }
+
+      notesToggleBtn.addEventListener('click', toggleNotesDrawer);
+      closeNotesBtn.addEventListener('click', toggleNotesDrawer);
+
+      // CME Timer Logic (30 minutes = 1800 seconds)
+      let elapsedSeconds = 0;
+      const totalCmeSeconds = 30 * 60;
+      let timerInterval = null;
+      const cmeCountdown = document.getElementById('cmeCountdown');
+      const cmeElapsed = document.getElementById('cmeElapsed');
+      const timerStartPauseBtn = document.getElementById('timerStartPauseBtn');
+      const timerResetBtn = document.getElementById('timerResetBtn');
+      const timerStatusBadge = document.getElementById('timerStatusBadge');
+
+      function formatClock(sec) {
+        const abs = Math.abs(sec);
+        const m = String(Math.floor(abs / 60)).padStart(2, '0');
+        const s = String(abs % 60).padStart(2, '0');
+        return (sec < 0 ? '-' : '') + `${m}:${s}`;
+      }
+
+      function renderClock() {
+        const rem = totalCmeSeconds - elapsedSeconds;
+        cmeCountdown.textContent = formatClock(rem);
+        cmeElapsed.textContent = formatClock(elapsedSeconds);
+      }
+
+      timerStartPauseBtn.addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerStartPauseBtn.textContent = 'Resume';
+          timerStatusBadge.textContent = 'Paused';
+        } else {
+          timerStartPauseBtn.textContent = 'Pause';
+          timerStatusBadge.textContent = 'Running';
+          timerInterval = setInterval(() => {
+            elapsedSeconds++;
+            renderClock();
+          }, 1000);
+        }
+      });
+
+      timerResetBtn.addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        elapsedSeconds = 0;
+        timerStartPauseBtn.textContent = 'Start';
+        timerStatusBadge.textContent = 'Paused';
+        renderClock();
+      });
+
+      // ==================== OVERVIEW MODAL & GLOBAL CONTROLS ====================
+      const overviewBtn = document.getElementById('overviewBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+      function buildOverviewGrid() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'overview-thumb text-left p-4 rounded-2xl border border-gray-200 hover:border-crimson hover:bg-crimson-soft/40 transition flex flex-col justify-between gap-2 cursor-pointer';
+          card.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-crimson-soft text-crimson">Slide ${idx + 1}</span>
+              <span class="active-badge hidden text-[10px] font-bold uppercase text-white bg-crimson px-2 py-0.5 rounded-full">Current</span>
+            </div>
+            <div class="text-sm font-bold text-charcoal line-clamp-2 mt-1">${title}</div>
+          `;
+          card.addEventListener('click', () => {
+            goToSlide(idx, false);
+            overviewModal.classList.remove('open');
+          });
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      function updateOverviewHighlight() {
+        overviewGrid.querySelectorAll('.overview-thumb').forEach((thumb, idx) => {
+          const badge = thumb.querySelector('.active-badge');
+          if (idx === currentIndex) {
+            thumb.classList.add('border-crimson', 'bg-crimson-soft/60', 'ring-2', 'ring-crimson/20');
+            if (badge) badge.classList.remove('hidden');
+          } else {
+            thumb.classList.remove('border-crimson', 'bg-crimson-soft/60', 'ring-2', 'ring-crimson/20');
+            if (badge) badge.classList.add('hidden');
+          }
+        });
+      }
+
+      overviewBtn.addEventListener('click', () => {
+        updateOverviewHighlight();
+        overviewModal.classList.add('open');
+      });
+      closeOverviewBtn.addEventListener('click', () => overviewModal.classList.remove('open'));
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) overviewModal.classList.remove('open');
+      });
+
+      prevBtn.addEventListener('click', stepBackward);
+      nextBtn.addEventListener('click', stepForward);
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (overviewModal.classList.contains('open')) {
+          if (e.key === 'Escape' || e.key.toLowerCase() === 'o' || e.key.toLowerCase() === 'g') {
+            e.preventDefault();
+            overviewModal.classList.remove('open');
+          }
+          return;
+        }
+
+        if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+          return;
+        }
+
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'PageDown':
+          case ' ':
+            e.preventDefault();
+            stepForward();
+            break;
+          case 'ArrowLeft':
+          case 'PageUp':
+            e.preventDefault();
+            stepBackward();
+            break;
+          case 'Home':
+            e.preventDefault();
+            goToSlide(0, false);
+            break;
+          case 'End':
+            e.preventDefault();
+            goToSlide(totalSlides - 1, false);
+            break;
+          case 'o':
+          case 'O':
+          case 'g':
+          case 'G':
+            e.preventDefault();
+            updateOverviewHighlight();
+            overviewModal.classList.add('open');
+            break;
+          case 'f':
+          case 'F':
+            e.preventDefault();
+            fullscreenBtn.click();
+            break;
+          case 'l':
+          case 'L':
+            e.preventDefault();
+            toggleLaser();
+            break;
+          case 's':
+          case 'S':
+            e.preventDefault();
+            toggleSpotlight();
+            break;
+          case 'n':
+          case 'N':
+            e.preventDefault();
+            toggleNotesDrawer();
+            break;
+        }
+      });
+
+      // Touch Swipe Support
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const viewport = document.getElementById('deckViewport');
+      viewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) stepForward();
+          else stepBackward();
+        }
+      }, { passive: true });
+
+      // Initialize Deck
+      buildOverviewGrid();
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      const initialSlide = hashMatch ? Math.min(Math.max(parseInt(hashMatch[1], 10) - 1, 0), totalSlides - 1) : 0;
+      goToSlide(initialSlide, false);
+    })();
+  </script>
+</body>
+</html>
